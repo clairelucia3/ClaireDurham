@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Portfolio</title>
+        <link rel="stylesheet" href="styles.css" />
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
+        
+        <style>
+            
+            .sidebar {
+            font-family:"commuters-sans", sans-serif;
+              height: 100%;
+              width: 0;
+              position: fixed;
+              z-index: 1;
+              top: 0;
+              left: 0;
+            background-color:#334f9e;
+              overflow-x: hidden;
+              transition: 0.5s;
+              padding-top: 110px;
+            }
+
+            .sidebar a {
+              padding: 8px 8px 8px 32px;
+              text-decoration: none;
+              font-size: 25px;
+              color:white;
+              display: block;
+              transition: 0.3s;
+            }
+
+            .sidebar a:hover {
+              color:#cfda60;
+            }
+
+            .sidebar .closebtn {
+              position: absolute;
+              top: 100px;
+              right: 25px;
+              font-size: 36px;
+              margin-left: 50px;
+            }
+
+            .openbtn {
+              font-family:"commuters-sans", sans-serif;
+              font-size: 20px;
+              background-color:#79abdc;
+              padding: 10px 15px;
+              border: none;
+              position: fixed;
+            }
+
+            .openbtn:hover {
+              background-color:#cfda60;
+            }
+
+        
+            .Banner {
+                background-image: url(Images/37-Banner.png);
+                background-size:cover;
+                background-position:fixed;
+                height:15rem;
+            }
+             .Contact{
+                color:white;
+                width: 100%;
+                border-width: medium;
+                border-color:#cfda60;
+                border-radius: 20px;
+                background-color:#10223f;
+                font-family:"commuters-sans", sans-serif;
+                font-size: 1rem;
+                transition-property: inherit;
+                transition-duration: 0.5s;
+            }
+            
+            .Contact:hover{
+                color:#10223f;
+                background-color:#cfda60;
+                transform: scale(1.05);
+            }
+    
+            .row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+/* Create four equal columns that sits next to each other */
+.col {
+  flex: 50%;
+  max-width: 50%;
+  padding: 0 4px;
+}
+            
+            
+        </style>
+    </head>
+    
+    <body>
+        
+        <nav class="navbar sticky-top navbar-expand-md">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html"
+                    ><img class="img-fluid object-fit-cover" src="Images/LogoV2.png" alt="logo" width="200px"
+                /></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar"
+                    aria-controls="offcanvasNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle Navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div
+                    class="offcanvas offcanvas-end"
+                    tabindex="1"
+                    id="offcanvasNavbar"
+                    arialabelledby="offcanvasNavbarLabel">
+                    <div class="offcanvas-header">
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                            <li class="nav-item m-3 align-content-center">
+                                <a class="nav-link" href="Gallery.html" aria-expanded="false"><h3>Case Studies </h3></a>
+                            </li>
+                            <li class="nav-item m-3 align-content-center">
+                                <a class="nav-link" href="AboutMe.html" aria-expanded="false"><h3>About</h3></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+            <div id="mySidebar" class="sidebar">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" style="color:white">X</a>
+  <a href="#Top">Logo</a>
+  <a href="#Point1">Packaging</a>
+  <a href="#Point3">EarlierConcepts</a>
+  <a href="Gallery.html">Back</a>
+
+
+
+</div>
+
+
+<script>
+function openNav() {
+  document.getElementById("mySidebar").style.width = "250px";
+  document.getElementById("main").style.marginLeft = "250px";
+}
+
+function closeNav() {
+  document.getElementById("mySidebar").style.width = "0";
+  document.getElementById("main").style.marginLeft= "0";
+}
+</script>
+
+        
+        <div id="main">
+  <button class="openbtn" onclick="openNav()">☰ 37th Street Bakery</button>  
+        
+            
+            <div class="row">
+                <div class="col-12 Banner"></div>
+            </div>
+            <div class="row justify-content-between p-5" style="background-color: #10223f">
+                <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 p-5 text-white">
+                    <h2 class="Title">37TH Street Bakery</h2>
+                    <p>37th Street Bakery is a large-scale commercial bakery that produces over 150 varieties of finished goods. The bakery asked me to lead a rebrand of their identity. The legacy logo was hard to read, emphasized the wrong word, leaned on a generic wheat icon, and lost detail at small sizes. My goal was a mark that reads instantly, tells the bakery's story, and scales cleanly across every touchpoint.</p>
+                    
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 p-5 text-white">
+                     <img src="Images/37-Image3.png" class="d-block w-100" alt="...">
+                </div>
+            </div>
+                
+            <div class="row justify-content-between">
+                    <img src="Images/37-Image14.png" alt="...">
+                    <img src="Images/37-Image15.png" alt="...">
+                    <img src="Images/37-Image16.png" alt="...">
+                    <img src="Images/37-Image17.png" alt="...">
+            </div>
+                    
+             <div class="row justify-content-between p-5">   
+                <div class="col">
+                    
+                        <img src="Images/37-Image9.jpg" width="100%">
+                   
+                        <img src="Images/37-Image4.png" width="100%">
+                    
+                        <img src="Images/37-Image6.jpg" width="100%">
+                </div>
+                    
+                    
+                <div class="col">
+                     
+                        <img src="Images/37-Image7.jpg" width="100%">
+                  
+                        <img src="Images/37-Image8.jpg" width="100%">
+                    
+                        <img src="Images/37-Image5.png" width="100%">
+                    
+                        <img src="Images/37-Image13.png" width="100%">
+                </div>
+                
+                
+                 </div>
+            
+            
+           
+            
+            
+            
+            
+               
+            
+         
+                
+                
+                
+              <div class="row justify-content-around p-5" style="background-color: #f1f2f1" id="Point1">
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
+                        <h2 class="Title py-5">Packaging Exploration</h2>
+                        <h2>Clamshell Packaging</h2>
+                    <hr class="line">
+                        <p> I explored several alternative clamshell options, pushing layout, color, and hierarchy to find what served the brand best. The main challenge was range. The bakery offers a variety of products and flavors, and each needed to be easy to tell apart at a glance without feeling like a separate brand. The system I built keeps the logo placement, typography, and overall structure consistent across every package, while color and flavor-specific details change from one product to the next. Customers can find their favorite quickly, and the whole lineup still reads as 37th Street Bakery on the shelf or in the case. The clamshell below was the chosen direction.</p>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-7 col-xl-8 align-content-center">
+                        <div id="carousel1" class="carousel slide" data-bs-ride="carousel">
+                                      <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                                          <img src="Images/37-Image11.png" class="d-block w-100" alt="...">
+                                        </div>
+                                        <div class="carousel-item">
+                                          <img src="Images/37-Image12.png" class="d-block w-100" alt="...">
+                                        </div>
+                                           <div class="carousel-item">
+                                          <img src="Images/37-Image13.png" class="d-block w-100" alt="...">
+                                        </div>
+                                        
+                                      </div>
+                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Previous</span>
+                                      </button>
+                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Next</span>
+                                      </button>
+                        </div>
+                    </div>
+            </div>
+            
+            
+            <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 align-content-center">
+                        <div id="carousel5" class="carousel slide" data-bs-ride="carousel">
+                                      <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                                          <img src="Images/ClamshellOptions37sb_Page_1.png" class="d-block w-100" alt="...">
+                                        </div>
+                                        <div class="carousel-item">
+                                          <img src="Images/ClamshellOptions37sb_Page_3.png" class="d-block w-100" alt="...">
+                                        </div>
+                                           <div class="carousel-item">
+                                          <img src="Images/ClamshellOptions37sb_Page_4.png" class="d-block w-100" alt="...">
+                                        </div>
+                                          <div class="carousel-item">
+                                          <img src="Images/ClamshellOptions37sb_Page_5.png" class="d-block w-100" alt="...">
+                                        </div>
+                                          <div class="carousel-item">
+                                          <img src="Images/ClamshellOptions37sb_Page_6.png" class="d-block w-100" alt="...">
+                                        </div>
+                                          
+                                          
+                                          
+                                        
+                                      </div>
+                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel5" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Previous</span>
+                                      </button>
+                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel5" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Next</span>
+                                      </button>
+                        </div>
+                    </div>
+            
+            
+                
+            <div class="row justify-content-around px-5" style="background-color: #f1f2f1">
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4 p-5">
+                        <h2>Croissant Loaf Package</h2>
+                    <hr class="line">
+                        <p>I developed several concepts for the bag, and every option includes a clear window so customers can see part of the loaf. For a new product, the look of the bread does much of the selling, and people want to see what they're buying. The windows let the product do that work while the branding frames it.
+                        </p>
+                        <p>
+                            The biggest challenge was understanding how the bag is actually made. My first versions used four panels, one for each side of the loaf. I learned that the bag is produced by folding a single long print in half, which makes true side panels, and especially side panels with copy, very difficult to produce. I reworked the layouts around that constraint, designing for the front and back of the fold instead of the four sides of the loaf. The mockup below shows the chosen direction for the new loaf.</p>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-7 col-xl-8 align-content-center">
+                        <div id="carousel4" class="carousel slide" data-bs-ride="carousel">
+                                      <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                                          <img src="Images/37-Loaf2.png" class="d-block w-100" alt="...">
+                                        </div>
+                                        <div class="carousel-item">
+                                          <img src="Images/37-Loaf.png" class="d-block w-100" alt="...">
+                                        </div>
+                                           
+                                      </div>
+                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel4" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Previous</span>
+                                      </button>
+                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel4" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Next</span>
+                                      </button>
+                        </div>
+                    </div>
+            </div>
+            
+             <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 align-content-center">
+                        <div id="carousel3" class="carousel slide" data-bs-ride="carousel">
+                                      <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                                          <img src="Images/37StreetBakeryLoafPackaging_Page_1.png" class="d-block w-100" alt="...">
+                                        </div>
+                                        <div class="carousel-item">
+                                          <img src="Images/37StreetBakeryLoafPackaging_Page_2.png" class="d-block w-100" alt="...">
+                                        </div>
+                                           <div class="carousel-item">
+                                          <img src="Images/37StreetBakeryLoafPackaging_Page_3.png" class="d-block w-100" alt="...">
+                                        </div>
+                                          <div class="carousel-item">
+                                          <img src="Images/37StreetBakeryLoafPackaging_Page_4.png" class="d-block w-100" alt="...">
+                                        </div>
+                                          <div class="carousel-item">
+                                          <img src="Images/37StreetBakeryLoafPackaging_Page_5.png" class="d-block w-100" alt="...">
+                                        </div>
+                                          <div class="carousel-item">
+                                          <img src="Images/37StreetBakeryLoafPackaging_Page_6.png" class="d-block w-100" alt="...">
+                                        </div>
+                                          
+                                          
+                                        
+                                      </div>
+                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel3" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Previous</span>
+                                      </button>
+                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel3" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Next</span>
+                                      </button>
+                        </div>
+                    </div>
+            
+            
+            
+            
+            
+            <div class="row justify-content-around p-5">
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4" id="Point3">
+                        <h2>Earlier Concepts</h2>
+                    <hr class="line">
+                        <p>The street sign was the core of the logo from the very first sketches. I wanted it to feel a little vintage, like a well-worn sign you'd pass in a Chicago neighborhood, and I topped it with a croissant that doubles as a heart. The sign anchors the brand in its community, and the croissant crest on top says what the bakery is about.</p>
+                    </div>
+                       
+                    <div class="col-sm-12 col-md-10 col-lg-5 col-xl-5 align-content-center">
+                  <img src="Images/37-Concepts.png" alt="Tekna" width="100%">
+                    </div>
+            </div>
+            
+            
+            </div>
+           
+            
+      <!--This is the FOOTER-->
+        <div container="fluid" style="background-color:#10223f">
+             <div class="row justify-content-center py-5">
+                <div class="col-10 align-content-center text-center text-white">
+                     <h2 class="Title"> Let's work Together!</h2>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                    <div class="col-8 p-2">
+                            <a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a>
+                        </div>
+                        <div class="col-8 p-2">
+                            <a class="btn Contact" href="Rusume.pdf"><h4>Resume</h4></a>
+                        </div>
+                         <div class="col-8 p-2">
+                            <a class="btn Contact" href="mailto:clairedurham.design@gamil.com"><h4>Email</h4></a>
+                        </div>
+                        <div class="col-8 p-2">
+                            <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
+                      </div>
+                </div>
+
+                <div class="row p-3 justify-content-center">
+                    <div class="col text-center">
+                        <a class="navbar-brand text-light" href="index.html">
+                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"/></a>
+                    </div>
+                </div>
+                 
+        </div>
+        
+     
+        
+        
+        
+    </body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
