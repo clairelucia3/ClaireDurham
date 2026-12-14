@@ -89,11 +89,12 @@
     
     <body>
         
-        <nav class="navbar sticky-top navbar-expand-md">
+       
+      <nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
             <div class="container-fluid">
-                <a class="navbar-brand" href="index.html"
-                    ><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"
-                /></a>
+                <a class="navbar-brand" href="index.html">
+                    <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px">
+                </a>
                 <button
                     class="navbar-toggler"
                     type="button"
@@ -106,20 +107,25 @@
                 </button>
                 <div
                     class="offcanvas offcanvas-end"
-                    tabindex="1"
+                    tabindex="-1"
                     id="offcanvasNavbar"
-                    arialabelledby="offcanvasNavbarLabel">
+                    aria-labelledby="offcanvasNavbarLabel">
                     <div class="offcanvas-header">
+                        <h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                     </div>
                     <div class="offcanvas-body">
                         <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
                             <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="Gallery.html" aria-expanded="false"><h3>Case Studies </h3></a>
+                                <a class="nav-link" href="Gallery.html" aria-current="page"><h3>Case Studies</h3></a>
                             </li>
                             <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AboutMe.html" aria-expanded="false"><h3>About</h3></a>
+                                <a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a>
                             </li>
+                            <li class="nav-item m-3 align-content-center">
+                                <a class="nav-link" href="AboutMe.html"><h3>About</h3></a>
+                            </li>
+                            
                         </ul>
                     </div>
                 </div>
