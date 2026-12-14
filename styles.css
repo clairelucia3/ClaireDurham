@@ -1,15 +1,15 @@
 .navbar {
-                background-color:white
+                background-color:#10223f
             }
 
 .nav-link-active{
-                color:black;
+                color:white;
                 text-decoration: none;
                 font-family:"commuters-sans", sans-serif;
             }
 
 li:hover {
-          color:black;
+          color:white;
           transform: scale(1.05)
 }
 
@@ -18,7 +18,7 @@ a {
 }
 
 li {      
-          color:dimgray;
+          color:#f0f0f0;
           text-decoration: none;
           transition-property: inherit;
           transition-duration:0.4s;
