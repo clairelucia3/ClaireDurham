@@ -54,14 +54,14 @@ li {
           font-family:"commuters-sans", sans-serif;
 }
 
-h3 {      color:white;
+h3 {   
           transition-property: inherit;
           transition-duration:0.4s;
           
 }
 
 h3:hover {
-          color:white;
+
           transform: scale(1.05)
 }
 
