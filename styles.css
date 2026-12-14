@@ -163,7 +163,7 @@ span, h1, h2, .Title {
             }
 
 .card-img-top {
-    aspect-ratio: 5 / 3;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
 }
 
