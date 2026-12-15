@@ -121,40 +121,145 @@
                 transition: transform 0.4s ease;
             }
             
-            .overlay {
+           
+
+            /* ---------- Project roll ---------- */
+
+            /* Without JavaScript (or with reduced motion) the roll is a normal swipeable row */
+            .roll {
+                width: 100%;
+                overflow-x: auto;
+                scrollbar-width: thin;
+            }
+
+            /* With JavaScript the roll scrolls by itself */
+            .roll.is-rolling {
+                overflow: hidden;
+            }
+
+            .roll-track {
+                display: flex;
+                width: max-content;
+            }
+
+            .roll.is-rolling .roll-track {
+                animation: roll-scroll 70s linear infinite;
+            }
+
+            /* Pause while someone is looking at or tabbing through a card */
+            .roll.is-rolling:hover .roll-track,
+            .roll.is-rolling:focus-within .roll-track {
+                animation-play-state: paused;
+            }
+
+            /* The track holds two identical sets, so sliding by half loops seamlessly */
+            @keyframes roll-scroll {
+                to { transform: translateX(-50%); }
+            }
+
+            .roll-card {
+                position: relative;
+                display: block;
+                flex: 0 0 auto;
+                width: clamp(260px, 30vw, 400px);
+                aspect-ratio: 4 / 3;
+                margin-right: 1.5rem;   /* margin, not gap, so the loop has no jump */
                 border-radius: 20px;
+                overflow: hidden;
+                text-decoration: none;
+                background-color: #10223f;
+            }
+
+            .roll-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.5s ease;
+            }
+
+            .roll-card:hover img,
+            .roll-card:focus-visible img {
+                transform: scale(1.05);
+            }
+
+            .roll-card:focus-visible {
+                outline: 3px solid #cfda60;
+                outline-offset: 3px;
+            }
+
+            /* The description that appears on hover or keyboard focus */
+            .roll-overlay {
                 position: absolute;
                 inset: 0;
-                background: rgba (0,0,0,0);
                 display: flex;
-                align-items:center;
-                justify-content: center;
-                transition: background 0.4s ease;
-            }
-            
-            .overlay h2 {
-                color:#10223f;
-                margin: 20px;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: 1.25rem;
+                background: linear-gradient(to top, rgba(16, 34, 63, 0.97) 0%, rgba(16, 34, 63, 0.88) 55%, rgba(16, 34, 63, 0.35) 100%);
                 opacity: 0;
-                transform: translateY (8px);
-                transition: opacity 0.4 s ease transform 0.4s ease;
+                transition: opacity 0.4s ease;
             }
-            
-            
-            .img-card:hover .overlay {
-                border-radius: 20px;
-                background:#cfda60;
-            }
-            
-            .img-card:hover .overlay h2 {
+
+            .roll-card:hover .roll-overlay,
+            .roll-card:focus-visible .roll-overlay {
                 opacity: 1;
-                transform:translateY(0)
             }
 
-            .img-card:hover img{
-                opacity: 0
+            .roll-overlay > * {
+                transform: translateY(8px);
+                transition: transform 0.4s ease;
             }
 
+            .roll-card:hover .roll-overlay > *,
+            .roll-card:focus-visible .roll-overlay > * {
+                transform: translateY(0);
+            }
+
+            .roll-title {
+                margin: 0;
+                font-family: "commuters-sans", sans-serif;
+                font-size: 1.6rem;
+                line-height: 1.1;
+                color: #cfda60;
+            }
+
+            .roll-desc {
+                margin: 0.4rem 0 0.9rem;
+                font-size: 1rem;
+                line-height: 1.35;
+                color: #ffffff;
+            }
+
+            .roll-cta {
+                align-self: flex-start;
+                margin: 0;
+                padding: 0.35rem 0.95rem;
+                border-radius: 999px;
+                background-color: #cfda60;
+                color: #10223f;
+                font-family: "commuters-sans", sans-serif;
+                font-size: 0.95rem;
+            }
+
+            /* Touch screens have no hover, so show the title and description all the time */
+            @media (hover: none) {
+                .roll-overlay {
+                    opacity: 1;
+                    background: linear-gradient(to top, rgba(16, 34, 63, 0.95) 0%, rgba(16, 34, 63, 0) 75%);
+                }
+                .roll-overlay > * { transform: none; }
+                .roll-cta { display: none; }
+                .roll-desc { font-size: 0.9rem; margin-bottom: 0; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .roll.is-rolling { overflow-x: auto; }
+                .roll.is-rolling .roll-track { animation: none; }
+                .roll-clone { display: none; }
+            }
+            
+           
             .GreenBtn {
                 background-color:#cfda60;
                 border-radius: 20px;
@@ -274,10 +379,9 @@
         
         <div container="fluid">
             
-            <div class="row p-5" style="background-color:#10223f">
+            <div class="row p-5 justify-content-center" style="background-color:#10223f">
             
             
-                <div class="col-10 align-content-center text-white">
                     <h1>Hello, I'm
                         <br></h1>
                         <span style="color:#cfda60"> Claire Durham, </span>
@@ -306,14 +410,14 @@
                             }, 3000);
                         </script>
 
-                    <div class="row py-2">
+                    <div class="row py-5">
                         <div class="col-sm-12 col-md-10 col-lg-8">
                     Nice to meet you! I’m Claire Durham, a versatile designer working across web, social media, print, and more. Below, I’ve curated some case studies that I feel are the best showcase of my skillset. Thank you for taking a look!
                     </div>
                         </div>
             
                     <div class="row py-2">
-                <div class="col-sm-12 col-md-10 col-lg-10 col-xl-7">
+                <div class="col-sm-12 col-md-10 col-lg-10 col-xl-7 text-center">
                     <a href="Gallery.html" class="btn Work">Check Out My Work.</a>
                 </div>
             </div>
@@ -325,192 +429,107 @@
                 </div>
             </div>
 
-            
-       <div class="row justify-content-center p-3 g-5" style="display: flex">
-            <div class="col-sm-12 col-md-6 col-lg-4">
-            <div id="carousel2" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                          
-                                          <div class="carousel-item active"  data-bs-interval="3000">
-                <div class="col-12">
-                <a href="UDCA.html" class="img-card">
-                    <img src="Images/Index3.png" alt="UDCA" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="UDCA.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                                        </div>
-                                        <div class="carousel-item" data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Olney.html" class="img-card">
-                    <img src="Images/Index2.png" alt="Olney" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Olney.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                                        </div>
-                                          <div class="carousel-item" data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Mothership.html" class="img-card">
-                    <img src="Images/Gallery-Mothership.png" alt="Mothership" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Mothership.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                                        </div>
-                                        <div class="carousel-item"  data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Mama.html" class="img-card">
-                    <img src="Images/Index1.png" alt="MamaMirs" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Mama.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                                        </div>
-                                        <div class="carousel-item"  data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Tekna.html" class="img-card">
-                    <img src="Images/Gallery-Tekna.png" alt="Tekna" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Tekna.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                                        </div>
-                                           <div class="carousel-item"  data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="LiveWire.html" class="img-card">
-                    <img src="Images/Gallery-LiveWire.png" alt="LiveWire" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="LiveWire.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel2" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel2" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                        </div>
-                </div>
-            
-            
-            
-        
-        <div class="col-sm-12 col-md-6 col-lg-4">
-           <div id="carousel1" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                          <div class="carousel-item active" data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Olney.html" class="img-card">
-                    <img src="Images/Index2.png" alt="Olney" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Olney.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                                        </div>
 
-                                          <div class="carousel-item" data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Mothership.html" class="img-card">
-                    <img src="Images/Gallery-Mothership.png" alt="Mothership" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Mothership.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
+        
+            
+         <section class="py-5" aria-label="Featured case studies">
+            <div class="roll" id="roll">
+                <div class="roll-track" id="roll-track">
+
+                    <a class="roll-card" href="37Bakery.html">
+                        <img src="Images/37-Gallery.png" alt="37th Street Bakery rebrand and packaging">
+                        <div class="roll-overlay">
+                            <p class="roll-title">37th Street Bakery</p>
+                            <p class="roll-desc">A new branding system and packaging for a large-scale bakery.</p>
+                            <p class="roll-cta">View case study</p>
                         </div>
                     </a>
-                </div>
-                                        </div>
-                                        <div class="carousel-item" data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Mama.html" class="img-card">
-                    <img src="Images/Index1.png" alt="MamaMirs" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Mama.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
+
+                    <a class="roll-card" href="Tekna.html">
+                        <img src="Images/Gallery-Tekna.png" alt="Re:Build Tekna assets">
+                        <div class="roll-overlay">
+                            <p class="roll-title">Re:Build Tekna</p>
+                            <p class="roll-desc">Social media templates, user guides, flyers, and logos.</p>
+                            <p class="roll-cta">View case study</p>
                         </div>
                     </a>
-                </div>
-                                        </div>
-                                        <div class="carousel-item" data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="Tekna.html" class="img-card">
-                    <img src="Images/Gallery-Tekna.png" alt="Tekna" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="Tekna.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
+
+                    <a class="roll-card" href="Mothership.html">
+                        <img src="Images/Gallery-Mothership.png" alt="Mothership Materials logo options">
+                        <div class="roll-overlay">
+                            <p class="roll-title">Mothership Materials</p>
+                            <p class="roll-desc">A range of logo options for Mothership Materials.</p>
+                            <p class="roll-cta">View case study</p>
                         </div>
                     </a>
-                </div>
-                                        </div>
-                                        <div class="carousel-item" data-bs-interval="3000">
-                                          <div class="col-12">
-                <a href="LiveWire.html" class="img-card">
-                    <img src="Images/Gallery-LiveWire.png" alt="LiveWire" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="LiveWire.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
+
+                    <a class="roll-card" href="Melina.html">
+                        <img src="Images/Gallery-Melina.png" alt="Logo for a local photographer">
+                        <div class="roll-overlay">
+                            <p class="roll-title">Photography Logo</p>
+                            <p class="roll-desc">A logo for a local photographer that reflects her style and business direction.</p>
+                            <p class="roll-cta">View case study</p>
                         </div>
                     </a>
-                </div>
-                                        </div>
-                                           <div class="carousel-item" data-bs-interval="3000">
-                                          <div class="12">
-                <a href="UDCA.html" class="img-card">
-                    <img src="Images/Index3.png" alt="UDCA" width="100%" />
-                    <div class="overlay">
-                            <div class="col text-center">
-                                <h2><span href="UDCA.html" class="btn CardBtn">Read More</span></h2>
-                            </div>
+
+                    <a class="roll-card" href="Claire.html">
+                        <img src="Images/Gallery-Claire.png" alt="Claire Durham personal brand and website">
+                        <div class="roll-overlay">
+                            <p class="roll-title">My Brand and Website</p>
+                            <p class="roll-desc">My own logo and identity, plus this website coded from scratch.</p>
+                            <p class="roll-cta">View case study</p>
                         </div>
                     </a>
-                </div>
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
+
+                    <a class="roll-card" href="UDCA.html">
+                        <img src="Images/Index3.png" alt="UDCA brand identity and website">
+                        <div class="roll-overlay">
+                            <p class="roll-title">UDCA</p>
+                            <p class="roll-desc">A branding system and website for a Philadelphia nonprofit supporting young Asian Americans.</p>
+                            <p class="roll-cta">View case study</p>
                         </div>
+                    </a>
+
+                    <a class="roll-card" href="Olney.html">
+                        <img src="Images/Index2.png" alt="Olney Outlaws brand identity and social posts">
+                        <div class="roll-overlay">
+                            <p class="roll-title">Olney Outlaws</p>
+                            <p class="roll-desc">Brand identity and social media for La Salle University's student section.</p>
+                            <p class="roll-cta">View case study</p>
+                        </div>
+                    </a>
+
+                    <a class="roll-card" href="Mama.html">
+                        <img src="Images/Index1.png" alt="Mama Mir's Kitchen logo system and website">
+                        <div class="roll-overlay">
+                            <p class="roll-title">Mama Mir's Kitchen</p>
+                            <p class="roll-desc">A logo system, social media templates, and a website for a small business.</p>
+                            <p class="roll-cta">View case study</p>
+                        </div>
+                    </a>
+
+                    <a class="roll-card" href="LiveWire.html">
+                        <img src="Images/Gallery-LiveWire.png" alt="LiveWire social graphics and white paper templates">
+                        <div class="roll-overlay">
+                            <p class="roll-title">LiveWire</p>
+                            <p class="roll-desc">Social media graphics and white paper templates for a wire harness software company.</p>
+                            <p class="roll-cta">View case study</p>
+                        </div>
+                    </a>
+
+                </div>
             </div>
-           
-                         <div class="col-sm-12 col-md-12 col-lg-4 text-center align-content-center GreenBtn">
-                        <h2><a href="Gallery.html" class="btn CardBtn">All Work</a></h2>
-                        </div>
+
+            <div class="container-fluid pt-5">
+                <div class="row justify-content-center px-4">
+                    <div class="col-12 col-md-8 col-lg-4 text-center align-content-center GreenBtn p-3">
+                        <h2 class="m-0"><a href="Gallery.html" class="btn CardBtn">All Work</a></h2>
+                    </div>
+                </div>
             </div>
-    </div>
+        </section>
+        
+
         
          <div class="image-container1">
           
@@ -519,7 +538,7 @@
                 </div><br/>
             </div>
                 <div class="row justify-content-center p-5">
-                    <div class="HeadShot col-xs-10 col-sm-10 col-md-5 col-lg-5 col-xl-4 col-xxl-5 justify-content-center">
+                    <div class="HeadShot col-6 col-sm-5 col-md-3 col-xl-2 col-xxl-3">
                         <img src="Images/HeadshotV2.png" class="Headshot" alt="Portrait" width="100%">
                     </div>
                 <div class="col-sm-10 col-md-5 col-lg-5 p-5"><p class="text-content">I’m a graphic designer who wants to tell a story. 
