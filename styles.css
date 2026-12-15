@@ -1,3 +1,15 @@
+
+.navbar-brand img {
+    width: 200px;
+    padding: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .navbar-brand img {
+        width: 300px;
+    }
+}
+
 .navbar {
   background-color: #10223f;
   --bs-navbar-color: #ffffff;
@@ -79,7 +91,14 @@ h3:hover {
           transform: scale(1.05)
 }
 
-h1 {
+
+.hero-text {
+    font-size: clamp(3.125rem, 0rem + 12.499vi, 7.812rem);
+    line-height: 1;
+}
+
+
+h1 {       line-height: 1;
           font-family:"commuters-sans", sans-serif;
 }
 
