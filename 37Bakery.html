@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Portfolio</title>
+        <title>37th Street Bakery | Claire Durham</title>
         <link rel="stylesheet" href="styles.css" />
        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
         <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
@@ -84,18 +84,10 @@
                 transform: scale(1.05);
             }
     
-            .row {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 0 4px;
-}
 
-/* Create four equal columns that sits next to each other */
-.col {
-  flex: 50%;
-  max-width: 50%;
-  padding: 0 4px;
-}
+.masonry { display: flex; gap: 1rem; }
+.masonry-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 1rem; }
+.masonry-col img { width: 100%; height: auto; display: block; }
             
             
         </style>
@@ -145,6 +137,8 @@
             </div>
         </nav>
 
+
+        
             <div id="mySidebar" class="sidebar">
   <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" style="color:white">X</a>
   <a href="#Top">Logo</a>
@@ -177,48 +171,39 @@ function closeNav() {
             <div class="row">
                 <div class="col-12 Banner"></div>
             </div>
-            <div class="row justify-content-between p-5" style="background-color: #10223f">
-                <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 p-5 text-white">
+            <div class="row justify-content-between " style="background-color: #10223f">
+                <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6  text-white">
                     <h2 class="Title">37th Street Bakery</h2>
                     <p>37th Street Bakery is a large-scale commercial bakery that produces over 150 varieties of finished goods. The bakery asked me to lead a rebrand of their identity. The legacy logo was hard to read, emphasized the wrong word, leaned on a generic wheat icon, and lost detail at small sizes. My goal was a mark that reads instantly, tells the bakery's story, and scales cleanly across every touchpoint.</p>
                     
                 </div>
-                <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 p-5 text-white">
+                <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6  text-white">
                      <img src="Images/37-Image3.png" class="d-block w-100" alt="...">
                 </div>
             </div>
                 
-            <div class="row justify-content-between">
-                    <img src="Images/37-Image14.png" alt="...">
-                    <img src="Images/37-Image15.png" alt="...">
-                    <img src="Images/37-Image16.png" alt="...">
-                    <img src="Images/37-Image17.png" alt="...">
-            </div>
+           <div class="row g-0">
+  <div class="col-10 col-md-6"><img class="img-fluid w-100" src="Images/37-Image14.png" alt="..."></div>
+  <div class="col-10 col-md-6"><img class="img-fluid w-100" src="Images/37-Image15.png" alt="..."></div>
+  <div class="col-10 col-md-6"><img class="img-fluid w-100" src="Images/37-Image16.png" alt="..."></div>
+  <div class="col-10F col-md-6"><img class="img-fluid w-100" src="Images/37-Image17.png" alt="..."></div>
+</div>
                     
-             <div class="row justify-content-between p-5">   
-                <div class="col">
-                    
-                        <img src="Images/37-Image9.jpg" width="100%">
-                   
-                        <img src="Images/37-Image4.png" width="100%">
-                    
-                        <img src="Images/37-Image6.jpg" width="100%">
-                </div>
-                    
-                    
-                <div class="col">
-                     
-                        <img src="Images/37-Image7.jpg" width="100%">
-                  
-                        <img src="Images/37-Image8.jpg" width="100%">
-                    
-                        <img src="Images/37-Image5.png" width="100%">
-                    
-                        <img src="Images/37-Image13.png" width="100%">
-                </div>
-                
-                
-                 </div>
+            <div class="px-3 px-md-5 py-4" id="Logo">
+  <div class="masonry">
+    <div class="masonry-col">
+      <img src="Images/37-Image9.jpg" alt="...">
+      <img src="Images/37-Image4.png" alt="...">
+      <img src="Images/37-Image6.jpg" alt="...">
+    </div>
+    <div class="masonry-col">
+      <img src="Images/37-Image7.jpg" alt="...">
+      <img src="Images/37-Image8.jpg" alt="...">
+      <img src="Images/37-Image5.png" alt="...">
+      <img src="Images/37-Image13.png" alt="...">
+    </div>
+  </div>
+</div>
             
             
            
@@ -232,7 +217,7 @@ function closeNav() {
                 
                 
                 
-              <div class="row justify-content-around p-5" style="background-color: #f1f2f1" id="Point1">
+              <div class="row justify-content-around p-3 p-md-5" style="background-color: #f1f2f1" id="Point1">
                     <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
                         <h2 class="Title py-5">Packaging Exploration</h2>
                         <h2>Clamshell Packaging</h2>
@@ -266,7 +251,7 @@ function closeNav() {
             </div>
             
             
-            <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 align-content-center">
+            <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 align-content-center p-3 p-md-5">
                         <div id="carousel5" class="carousel slide" data-bs-ride="carousel">
                                       <div class="carousel-inner">
                                         <div class="carousel-item active">
@@ -302,8 +287,8 @@ function closeNav() {
             
             
                 
-            <div class="row justify-content-around px-5" style="background-color: #f1f2f1">
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4 p-5">
+            <div class="row justify-content-around p-3 p-md-5" style="background-color: #f1f2f1">
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4 ">
                         <h2>Croissant Loaf Package</h2>
                     <hr class="line">
                         <p>I developed several concepts for the bag, and every option includes a clear window so customers can see part of the loaf. For a new product, the look of the bread does much of the selling, and people want to see what they're buying. The windows let the product do that work while the branding frames it.
@@ -332,7 +317,7 @@ function closeNav() {
                                       </button>
                         </div>
                     </div>
-            </div>
+          
             
              <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 align-content-center">
                         <div id="carousel3" class="carousel slide" data-bs-ride="carousel">
@@ -370,11 +355,11 @@ function closeNav() {
                         </div>
                     </div>
             
+              </div>
             
             
             
-            
-            <div class="row justify-content-around p-5">
+            <div class="row justify-content-around p-3 p-md-5">
                     <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4" id="Point3">
                         <h2>Earlier Concepts</h2>
                     <hr class="line">
@@ -391,7 +376,7 @@ function closeNav() {
            
             
       <!--This is the FOOTER-->
-        <div container="fluid" style="background-color:#10223f">
+        <div class="container-fluid" style="background-color:#10223f">
              <div class="row justify-content-center py-5">
                 <div class="col-10 align-content-center text-center text-white">
                      <h2 class="Title"> Let's work Together!</h2>
@@ -399,13 +384,13 @@ function closeNav() {
             </div>
             <div class="row justify-content-center">
                     <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="Rusume.pdf"><h4>Resume</h4></a>
+                            <a class="btn Contact" href="https://www.linkedin.com/in/clairedurhamdesign"><h4>LinkedIn</h4></a>
                         </div>
                          <div class="col-8 p-2">
-                            <a class="btn Contact" href="mailto:clairedurham.design@gamil.com"><h4>Email</h4></a>
+                    <a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
+                </div>
+                         <div class="col-8 p-2">
+                            <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
                         </div>
                         <div class="col-8 p-2">
                             <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
@@ -424,7 +409,21 @@ function closeNav() {
      
         
         
-        
+  <!-- Resume Modal -->
+        <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="Images/Resume.png" width="100%" alt="Claire Durham's resume">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
     </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
