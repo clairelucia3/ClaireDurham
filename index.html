@@ -22,11 +22,9 @@
                 height:15rem;
             }
             
-            span {
-                font-size: clamp(3.125rem, 1.042rem + 8.333vi, 6.25rem)
-            }
+          
             
-            span, h1 {
+            span, h1, .herotext {
                 line-height: 1
             }
             
@@ -50,14 +48,13 @@
 
             .Title {font-family:"commuters-sans", sans-serif;}
           
-             .image-container1 {
-                overflow: hidden;
-                background-image: url(Images/backgroundimage1.svg);
-                background-size:cover;
-                background-position: left top;
-                background-position:fixed;
-                max-height: 1000px;
-            }
+            .image-container1 {
+    overflow: hidden;
+    background-image: url(Images/backgroundimage1.svg);
+    background-size: cover;
+    background-position: left top;
+    /* max-height removed */
+}
             
               .Contact{
                 color:white;
@@ -316,8 +313,7 @@
     overflow: hidden;            /* stops scrolling behind the splash */
   }
 
-
-            
+       
            
         </style>
     </head>
@@ -384,10 +380,10 @@
 
         <h1>Hello, I'm
             <br></h1>
-        <span style="color:#cfda60"> Claire Durham, </span>
+       <span class="hero-text" style="color:#cfda60"> Claire Durham, </span>
 
         <div style="display: flex; justify-content: center; align-items: baseline; gap: 10px;">
-            <span style="display: inline-block; min-width: min(600px, 100%); color:#79abdc; position: relative; overflow: hidden">
+            <span style="display: inline-block; min-width: min(600px, 100%); color:#79abdc; position: relative; overflow: hidden" class="hero-text">
                 <span id="word-text" style="display: inline-block; transition: transform 0.4s ease, opacity 0.4s ease;">a Graphic Designer.</span>
             </span>
         </div>
@@ -530,7 +526,7 @@
          <div class="image-container1">
           
             <div class="row justify-content-center pt-5">
-                <div class="col-sm-10 col-md-10 col-lg-12 py-5 text-center Title" style="color:#10223f">Below the Surface...
+                <div class="col-sm-10 col-md-10 col-lg-12 pt-5 text-center Title" style="color:#10223f">Below the Surface...
                 </div><br/>
             </div>
                 <div class="row justify-content-center p-5">
