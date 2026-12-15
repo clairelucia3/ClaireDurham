@@ -23,7 +23,7 @@
             }
             
             span {
-                font-size: clamp(3.125rem, 0rem + 12.499vi, 7.812rem)
+                font-size: clamp(3.125rem, 1.042rem + 8.333vi, 6.25rem)
             }
             
             span, h1 {
@@ -377,57 +377,53 @@
         </nav>
         
         
-        <div container="fluid">
-            
-            <div class="row p-5 justify-content-center text-white" style="background-color:#10223f">
-            
-            
-                    <h1>Hello, I'm
-                        <br></h1>
-                        <span style="color:#cfda60"> Claire Durham, </span>
-                    
-                    <div style="display: flex; align-items: baseline; gap: 10px; white-space: nowrap; text-white">
-                        <span style="display: nowrap; inline-block; min-width: min(600px, 100%); color:#79abdc; position: relative; overflow: hidden">
-                        <span id="word-text" style="display: inline-block; transition: transform 0.4s ease, opacity 0.4s ease;">a Graphic Designer.</span>
-                        </span>
-                    </div>
-                        <script>
-                            const words = ["a Graphic Designer.", "a Brand Designer.", "an Illustrator.", "a Web designer."];
-                            let i = 0;
-                            const el = document.getElementById('word-text');
-                            setInterval(() => {
-                            el.style.opacity = '0';
-                            el.style.transform = 'translateY(-12px)';
-                            setTimeout(() => {
-                            i = (i + 1) % words.length;
-                            el.textContent = words[i];
-                            el.style.transform = 'translateY(12px)';
-                            requestAnimationFrame(() => {
-                            el.style.opacity = '1';
-                            el.style.transform = 'translateY(0)';
-                            });
-                            }, 400);
-                            }, 3000);
-                        </script>
+        <!-- HERO -->
+<div class="container-fluid">
 
-                    <div class="row py-5">
-                        <div class="col-sm-10 col-md-8 col-lg-6 text-white">
-                    Nice to meet you! I’m Claire Durham, a versatile designer working across web, social media, print, and more. Below, I’ve curated some case studies that I feel are the best showcase of my skillset. Thank you for taking a look!
-                    </div>
-                        </div>
-            
-                    <div class="row py-2">
-                <div class="col-sm-10 col-md-8 col-lg-6 text-center">
-                    <a href="Gallery.html" class="btn Work">Check Out My Work.</a>
-                </div>
+    <div class="row p-5 justify-content-center text-center" style="background-color:#10223f">
+
+        <h1>Hello, I'm
+            <br></h1>
+        <span style="color:#cfda60"> Claire Durham, </span>
+
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 10px;">
+            <span style="display: inline-block; min-width: min(600px, 100%); color:#79abdc; position: relative; overflow: hidden">
+                <span id="word-text" style="display: inline-block; transition: transform 0.4s ease, opacity 0.4s ease;">a Graphic Designer.</span>
+            </span>
+        </div>
+        <script>
+            const words = ["a Graphic Designer.", "a Brand Designer.", "an Illustrator.", "a Web designer."];
+            let i = 0;
+            const el = document.getElementById('word-text');
+            setInterval(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-12px)';
+                setTimeout(() => {
+                    i = (i + 1) % words.length;
+                    el.textContent = words[i];
+                    el.style.transform = 'translateY(12px)';
+                    requestAnimationFrame(() => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    });
+                }, 400);
+            }, 3000);
+        </script>
+
+        <div class="row py-5 justify-content-center">
+            <div class="col-sm-12 col-md-10 col-lg-8">
+                Nice to meet you! I’m Claire Durham, a versatile designer working across web, social media, print, and more. Below, I’ve curated some case studies that I feel are the best showcase of my skillset. Thank you for taking a look!
             </div>
-                    
-                    
-                
-                
-        
-                </div>
+        </div>
+
+        <div class="row py-2 justify-content-center">
+            <div class="col-sm-12 col-md-10 col-lg-10 col-xl-7 text-center">
+                <a href="Gallery.html" class="btn Work">Check Out My Work.</a>
             </div>
+        </div>
+
+    </div>
+</div>
 
 
         
