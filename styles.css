@@ -188,10 +188,54 @@ span, h1, h2, .Title {
             }
 
 .card-img-top {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 21 / 10;
     object-fit: cover;
 }
 
+.case-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;              /* text sits at the bottom, like Re:Build */
+    min-height: clamp(320px, 60vh, 640px);
+    background-image: var(--hero-image);
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    isolation: isolate;                 /* keeps the overlay behind the text */
+}
+
+/* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
+.case-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top,
+            rgba(16, 34, 63, 0.92) 0%,
+            rgba(16, 34, 63, 0.65) 35%,
+            rgba(16, 34, 63, 0) 70%),
+        rgba(16, 34, 63, 0.25);
+}
+
+.case-hero-content {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    max-width: 900px;
+}
+
+.case-hero-title {
+    font-family: "commuters-sans", sans-serif;
+    font-size: clamp(2.25rem, 6vw, 5rem);
+    line-height: 1;
+    margin: 0;
+    text-wrap: balance;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.case-hero-subtitle {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+}
 
 
 
