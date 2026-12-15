@@ -411,13 +411,13 @@
                         </script>
 
                     <div class="row py-5">
-                        <div class="col-sm-12 col-md-10 col-lg-8 text-white">
+                        <div class="col-sm-10 col-md-8 col-lg-6 text-white">
                     Nice to meet you! I’m Claire Durham, a versatile designer working across web, social media, print, and more. Below, I’ve curated some case studies that I feel are the best showcase of my skillset. Thank you for taking a look!
                     </div>
                         </div>
             
                     <div class="row py-2">
-                <div class="col-sm-12 col-md-10 col-lg-10 col-xl-7 text-center">
+                <div class="col-sm-10 col-md-8 col-lg-6 text-center">
                     <a href="Gallery.html" class="btn Work">Check Out My Work.</a>
                 </div>
             </div>
@@ -606,6 +606,29 @@
   </div>
 </div>
 
+  <script>
+            (function () {
+                var roll = document.getElementById('roll');
+                var track = document.getElementById('roll-track');
+                if (!roll || !track) return;
+
+                var reduceMotion = window.matchMedia &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduceMotion) return;   // stays a normal swipeable row
+
+                Array.prototype.slice.call(track.children).forEach(function (card) {
+                    var clone = card.cloneNode(true);
+                    clone.classList.add('roll-clone');
+                    clone.setAttribute('aria-hidden', 'true');
+                    clone.setAttribute('tabindex', '-1');
+                    track.appendChild(clone);
+                });
+
+                roll.classList.add('is-rolling');
+            })();
+        </script>
+
+        
 
 <!--Animation
          <script>
