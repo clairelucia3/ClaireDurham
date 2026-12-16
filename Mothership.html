@@ -10,12 +10,7 @@
         
         <style>
         
-            .Banner {
-                background-image: url(Images/Banner-Mothership.png);
-                background-size:cover;
-                background-position:fixed;
-                height:15rem;
-            }
+           
              .Contact{
                 color:white;
                 width: 100%;
@@ -33,20 +28,6 @@
                 color:#10223f;
                 background-color:#cfda60;
                 transform: scale(1.05);
-            }
-    
-            .sidebar {
-            font-family:"commuters-sans", sans-serif;
-              height: 100%;
-              width: 0;
-              position: fixed;
-              z-index: 1;
-              top: 0;
-              left: 0;
-            background-color:#334f9e;
-              overflow-x: hidden;
-              transition: 0.5s;
-              padding-top: 110px;
             }
 
             .sidebar a {
@@ -84,6 +65,38 @@
               background-color:#cfda60;
             }
 
+            /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
+.case-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top,
+            rgba(16, 34, 63, 0.92) 0%,
+            rgba(16, 34, 63, 0.65) 35%,
+            rgba(16, 34, 63, 0) 100%),
+        rgba(16, 34, 63, 0);
+}
+
+.case-hero-content {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    max-width: 900px;
+}
+
+.case-hero-title {
+    font-family: "commuters-sans", sans-serif;
+    font-size: clamp(2.25rem, 6vw, 5rem);
+    line-height: 1;
+    margin: 0;
+    text-wrap: balance;
+    
+}
+
+.case-hero-subtitle {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+}
         
         </style>
     </head>
@@ -160,64 +173,46 @@ function closeNav() {
         
         <div id="main">
 
-             <button class="openbtn" onclick="openNav()">☰ Mothership Materials Gallery</button>  
-        
+             <button class="openbtn" onclick="openNav()">☰</button>  
 
-            <div class="row">
-                <div class="col-12 Banner"></div>
-            </div>
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                    <h2 class="Title">Mothership Materials</h2>
-                    <p>Mothership Materials is a unique company that converts agricultural and food processing waste into affordable bio-based raw materials using a physical molecular sorting process.
+
+            <header class="case-hero" style="--hero-image: url(Images/Banner-Mothership.png)">
+    <div class="case-hero-content">
+        <h1 class="case-hero-title">Mothership Materials</h1>
+        
+    </div>
+</header>
+            
+            <div class="row justify-content-center p-3 p-md-5" style="background-color: #10223f">
+                
+                <div class="col-12 text-white">
+                    <h4 class="case-hero-subtitle">Brand identity</h4>
+                    <hr>
+                     <p>Mothership Materials is a unique company that converts agricultural and food processing waste into affordable bio-based raw materials using a physical molecular sorting process.
                     It's a company defined by heavy industrial infrastructure in service of something regenerative and earth-facing. The identity needed to hold both the solidity of steel containers and the fluid, transformative process happening inside.</p>
-                    
-                </div>
-    
-               <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                        <img src="Images/MothershipCrew.jpeg" alt="LiveWire" width="100%">
-                    </div>
+                    <p>This mark uses circular lines to reference the cycle of material as it's gathered and transformed. The flow mimics the movement that occurs as waste is processed through the pipes. It's a more organic take on the "M," built less on structure and more on process. Rather than chasing a trend, it appears valuable and established. Look closely and the mark holds two "M"s: one traced directly in the white lines themselves, and a second hidden just beneath it in the negative space.</p>
+                </div>  
             </div>
+
+            
+           
+                <div class="row justify-content-center g-0">
+   <div class="col-10 col-md-8"><img class="img-fluid w-100" src="Images/MothershipCrew.jpeg" alt="..."></div>
+  <div class="col-10 col-md-8"><img class="img-fluid w-100" src="Images/Mothership-Image1.png" alt="..."></div>
+  <div class="col-10 col-md-8"><img class="img-fluid w-100" src="Images/Mothership-Image2.png" alt="..."></div>
+  <div class="col-10 col-md-8"><img class="img-fluid w-100" src="Images/MotherShip-Image11.png" alt="..."></div>
+  <div class="col-10F col-md-8"><img class="img-fluid w-100" src="Images/MotherShip-Image13.png" alt="..."></div>
+</div>
+           
             <div class="row justify-content-around p-5">
                 <h2>Explored Vector Concepts</h2>
                     <hr class="line">
-                <img src="Images/Mothership-Image4.png" alt="LiveWire" width="100%">
-                    <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4" id="Point1">
-                        <h2>Option 1</h2>
-                    <hr class="line">
-                        <p>This mark uses circular lines to reference the cycle of material as it's gathered and transformed. The flow mimics the movement that occurs as waste is processed through the pipes. It's a more organic take on the "M," built less on structure and more on process. Rather than chasing a trend, it appears valuable and established. Look closely and the mark holds two "M"s: one traced directly in the white lines themselves, and a second hidden just beneath it in the negative space.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 align-content-center">
-                        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                          <img src="Images/Mothership-Image1.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/Mothership-Image2.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/MotherShip-Image11.png" class="d-block w-100" alt="...">
-                                        </div><div class="carousel-item">
-                                          <img src="Images/MotherShip-Image13.png" class="d-block w-100" alt="...">
-                                        </div>
-                                           
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                        </div>
-                    </div>
-                </div>
+                <img src="Images/Mothership-Image4.png" alt="LiveWire" width="100%">  
+           </div>
             
             <div class="row justify-content-around p-5">
                     <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
-                        <h2>Option 2</h2>
+                        <h2>Concept 2</h2>
                     <hr class="line">
                         <p>This option resembles the pipes within the shipping container.  Rather than one continuous line, it's separated into three, a nod to the the way waste itself is sorted into different categories as part of the process. There are also multiple circles that appear in the mark, a fundamental shape of the technology. Both "M"s are easily legible with the first being made with the three strokes above and the second below in the negative space. It is simple, yet clever, and built for a company that isn't dressing up its process, but standing behind it plainly and confidently.</p>
                     </div>
@@ -252,7 +247,7 @@ function closeNav() {
             
                <div class="row justify-content-around p-5">
                     <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
-                        <h2>Option 3</h2>
+                        <h2>Concept 3</h2>
                     <hr class="line">
                         <p>This option strips the "M" down to its most basic form. It is built with a series of clean, angular strokes that echoes the pipes at the core of the process. There's nothing frilly or decorative about it; every line serves a purpose, and that restraint is exactly what gives the mark its strength. It reads as simple and timeless rather than trend-driven, the kind of mark that could have existed decades ago and will still hold up decades from now. That straightforward, unembellished quality translates directly into trust.</p>
                     </div>
@@ -339,20 +334,20 @@ function closeNav() {
         </div>
  
             
-      <!--This is the FOOTER-->
-        <div container="fluid" style="background-color:#10223f">
-             <div class="row justify-content-center p-5">
+       <!--This is the FOOTER-->
+        <div class="container-fluid" style="background-color:#10223f">
+             <div class="row justify-content-center py-5">
                 <div class="col-10 align-content-center text-center text-white">
                      <h2 class="Title"> Let's work Together!</h2>
                 </div>
             </div>
             <div class="row justify-content-center">
                     <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a>
+                            <a class="btn Contact" href="https://www.linkedin.com/in/clairedurhamdesign"><h4>LinkedIn</h4></a>
                         </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="Rusume.pdf"><h4>Resume</h4></a>
-                        </div>
+                         <div class="col-8 p-2">
+                    <a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
+                </div>
                          <div class="col-8 p-2">
                             <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
                         </div>
@@ -370,6 +365,22 @@ function closeNav() {
                  
         </div>
         
+        
+      <!-- Resume Modal -->
+        <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="Images/Resume.png" width="100%" alt="Claire Durham's resume">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
     </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
