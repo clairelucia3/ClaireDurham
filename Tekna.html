@@ -10,12 +10,6 @@
         
         <style>
         
-            .Banner {
-                background-image: url(Images/Banner-Tekna.png);
-                background-size:cover;
-                background-position:fixed;
-                height:15rem;
-            }
              .Contact{
                 color:white;
                 width: 100%;
@@ -35,20 +29,6 @@
                 transform: scale(1.05);
             }
 
-            
-            .sidebar {
-            font-family:"commuters-sans", sans-serif;
-              height: 100%;
-              width: 0;
-              position: fixed;
-              z-index: 1;
-              top: 0;
-              left: 0;
-            background-color:#334f9e;
-              overflow-x: hidden;
-              transition: 0.5s;
-              padding-top: 110px;
-            }
 
             .sidebar a {
               padding: 8px 8px 8px 32px;
@@ -84,6 +64,40 @@
             .openbtn:hover {
               background-color:#cfda60;
             }
+
+
+            /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
+.case-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top,
+            rgba(16, 34, 63, 0.92) 0%,
+            rgba(16, 34, 63, 0.65) 35%,
+            rgba(16, 34, 63, 0) 100%),
+        rgba(16, 34, 63, 0);
+}
+
+.case-hero-content {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    max-width: 900px;
+}
+
+.case-hero-title {
+    font-family: "commuters-sans", sans-serif;
+    font-size: clamp(2.25rem, 6vw, 5rem);
+    line-height: 1;
+    margin: 0;
+    text-wrap: balance;
+    
+}
+
+.case-hero-subtitle {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+}
 
         
         </style>
@@ -160,87 +174,37 @@ function closeNav() {
 
         
         <div id="main">
-  <button class="openbtn" onclick="openNav()">☰ Re:Build Gallery</button>  
+  <button class="openbtn" onclick="openNav()">☰</button>  
         
             
-            <div class="row">
-                <div class="col-12 Banner"></div>
-            </div>
-            <div class="row justify-content-center p-5">
-                <div class="col-sm-12 col-md-12 col-lg-10">
-                    <h2 class="Title">Re:Build</h2>
+            <header class="case-hero" style="--hero-image: url(Images/Banner-Tekna.jpg)">
+    <div class="case-hero-content">
+        <h1 class="case-hero-title">Re:Build</h1>
+        
+    </div>
+</header>
+
+            <div class="row justify-content-center p-3 p-md-5" style="background-color: #10223f">
+                
+                <div class="col-12 text-white">
+                    <h4 class="case-hero-subtitle">Social Media templates and Print Design</h4>
+                    <hr>
                     <p>Re:Build is a company that takes important products from concept to full-rate production through integrated design, engineering, and scalable manufacturing. 
                         As a Graphic Designer on their design team, I created branded assets, layouts, templates, and client-facing graphics. I designed a variety of print and digital assets including web icons, social media templates, white paper 
-layouts, packaging and web design assets, supporting digital campaigns and client-facing marketing materials. 
-</div>
-            </div>
-                    <div class="row justify-content-center p-5" id="Point3">
-                <div class="col-sm-12 col-md-6 col-lg-5 col-xl-5">
-                    <h2 class="Title">Safety Brochure</h2>
-                    One product was a drone battery that required a Safety User Guide. This trifold contained lots of important information so it was essential that it read clearly.
-I also had to adhere to the company's brand including colors and typography. It was printed and included with the battery orders.
-                    </div>
-                <div class="col-sm-12 col-md-6 col-lg-5 col-xl-5">
-                     <img src="Images/Tekna-Brochure.png" alt="LiveWire" width="100%">
-                </div>
-                 </div>
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5 py-3 align-content-center">
-                    <img src="Images/Tekna-Image3.png" alt="LiveWire" width="100%">
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5 py-5 align-content-center">
-                    <img src="Images/Tekna-Image2.png" alt="LiveWire" width="100%">
-                </div>
+layouts, packaging and web design assets, supporting digital campaigns and client-facing marketing materials. </p>
                     
                 </div>
-            
-            <div class="row justify-content-center p-5" id="Point1">
-                <div class="col-sm-12 col-md-12 col-lg-10">
-                    <h2 class="Title">Welcome Box</h2>
-                    To welcome new employees into the Re:Build Manufacturing family, I designed a physical welcome box that introduces the brand's identity and values from the very first day. The box translates Re:Build's industrial, precision-driven visual language rooted in American manufacturing, into a tactile, unboxing experience that reflects the company's mission to rebuild American industry from the ground up.
-                    </div>
-                 </div>
-            
-            <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
-                        <h2>Gold Gradient Option</h2>
-                    <hr class="line">
-                        <p>The box's side panel is printed with Re:Build's core principles, set in small dense type that rewards a closer read, grounding the box in the company's culture before the recipient even lifts the lid. A soft gold-to-black gradient washes across the exterior and reappears on the interior tray, softening the industrial look and giving the unboxing moment a warmth that feels more like a welcome than a shipment. Inside, the markets that Re:Build serves: Aerospace, Defense, Energy, Robotics, Automation, and more are repeated as a faint, layered texture across the bottom tray, turning a list of capabilities into a subtle pattern rather than a dry directory. Together, the dark exterior and light, glowing interior create a deliberate experience.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-6 align-content-center">
-                        <img src="Images/Tekna-Box1.png" alt="Tekna" width="100%">
-                    </div>
-                </div>
-            
-            <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
-                        <h2>Dark Textured Option</h2>
-                    <hr class="line">
-                        <p>This concept takes a more monochrome, all-over approach, wrapping the entire box in a dense pixelated texture built from the New Kensington building icon. The company's market sectors are repeated in a gold band on top. The commitment to dark grays and black carries through to the interior as well, where the welcome message and the company's full sixteen principles are laid out in gold text on black rather than black on white.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-6 align-content-center">
-                        <img src="Images/Tekna-Box2.png" alt="Tekna" width="100%">
-                    </div>
-                </div>
-            
-            <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
-                        <h2>Interior Photography Option</h2>
-                    <hr class="line">
-                        <p>This concept builds the New Kensington building directly into the unboxing sequence itself, rather than treating it as a standalone icon. As the box opens, the interior flaps unfold into an actual photographic elevation of the building's rooftop and sawtooth window line. That exterior is an image of the site's brick walls with the same dense texture applied to it. Closing the loop, the bottom interior panel introduces a new line, "Together, let's break ground," set in white on dark textured ground — picturing the literal image of broken ground. On the exterior, an oversized, ghosted "RE:BUILD" wordmark subtly lifts from the black texture, reinforcing the sophisticated, understated quality of the dark palette while still leaving the gold sector stripe as the one clear moment of color and hierarchy.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-6 align-content-center">
-                        <img src="Images/Tekna-Box3.png" alt="Tekna" width="100%">
-                    </div>
-                </div>
+              
+                
+            </div>
 
-            
-           <div class="row justify-content-around p-5" id="Point2">
+
+            <div class="row justify-content-around p-5" id="Point2">
                 <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
                     <h2 class="Title">Social Templates</h2>
                      </div>
                 <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <p>I created a large variety of posts that announced new hires, provided an image for new employees to post to their personal accounts, shared open positions, company anniversaries, and more. </p>
+                    <p>I created a variety of posts that announced new hires, provided an image for new employees to post to their personal accounts, shared open positions, company anniversaries, and more. </p>
                     <p>When creating these, the company was rebranding so much of the standards were not established. With all the moving pieces, it was important that each post was aligned with the direction that the brand was taking.</p>
                 </div>
             </div>
@@ -426,6 +390,71 @@ I also had to adhere to the company's brand including colors and typography. It 
                         </div>
                 </div>
             </div>
+
+
+            
+                    <div class="row justify-content-center p-5" id="Point3">
+                <div class="col-sm-12 col-md-6 col-lg-5 col-xl-5">
+                    <h2 class="Title">Safety Brochure</h2>
+                    One product was a drone battery that required a Safety User Guide. This trifold contained lots of important information so it was essential that it read clearly.
+I also had to adhere to the company's brand including colors and typography. It was printed and included with the battery orders.
+                    </div>
+                <div class="col-sm-12 col-md-6 col-lg-5 col-xl-5">
+                     <img src="Images/Tekna-Brochure.png" alt="LiveWire" width="100%">
+                </div>
+                 </div>
+            <div class="row justify-content-around p-5">
+                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5 py-3 align-content-center">
+                    <img src="Images/Tekna-Image3.png" alt="LiveWire" width="100%">
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5 py-5 align-content-center">
+                    <img src="Images/Tekna-Image2.png" alt="LiveWire" width="100%">
+                </div>
+                    
+                </div>
+            
+            <div class="row justify-content-center p-5" id="Point1">
+                <div class="col-sm-12 col-md-12 col-lg-10">
+                    <h2 class="Title">Welcome Box</h2>
+                    To welcome new employees into the Re:Build Manufacturing family, I designed a physical welcome box that introduces the brand's identity and values from the very first day. The box translates Re:Build's industrial, precision-driven visual language rooted in American manufacturing, into a tactile, unboxing experience that reflects the company's mission to rebuild American industry from the ground up.
+                    </div>
+                 </div>
+            
+            <div class="row justify-content-around p-5">
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
+                        <h2>Gold Gradient Option</h2>
+                    <hr class="line">
+                        <p>The box's side panel is printed with Re:Build's core principles, set in small dense type that rewards a closer read, grounding the box in the company's culture before the recipient even lifts the lid. A soft gold-to-black gradient washes across the exterior and reappears on the interior tray, softening the industrial look and giving the unboxing moment a warmth that feels more like a welcome than a shipment. Inside, the markets that Re:Build serves: Aerospace, Defense, Energy, Robotics, Automation, and more are repeated as a faint, layered texture across the bottom tray, turning a list of capabilities into a subtle pattern rather than a dry directory. Together, the dark exterior and light, glowing interior create a deliberate experience.</p>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-6 align-content-center">
+                        <img src="Images/Tekna-Box1.png" alt="Tekna" width="100%">
+                    </div>
+                </div>
+            
+            <div class="row justify-content-around p-5">
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
+                        <h2>Dark Textured Option</h2>
+                    <hr class="line">
+                        <p>This concept takes a more monochrome, all-over approach, wrapping the entire box in a dense pixelated texture built from the New Kensington building icon. The company's market sectors are repeated in a gold band on top. The commitment to dark grays and black carries through to the interior as well, where the welcome message and the company's full sixteen principles are laid out in gold text on black rather than black on white.</p>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-6 align-content-center">
+                        <img src="Images/Tekna-Box2.png" alt="Tekna" width="100%">
+                    </div>
+                </div>
+            
+            <div class="row justify-content-around p-5">
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
+                        <h2>Interior Photography Option</h2>
+                    <hr class="line">
+                        <p>This concept builds the New Kensington building directly into the unboxing sequence itself, rather than treating it as a standalone icon. As the box opens, the interior flaps unfold into an actual photographic elevation of the building's rooftop and sawtooth window line. That exterior is an image of the site's brick walls with the same dense texture applied to it. Closing the loop, the bottom interior panel introduces a new line, "Together, let's break ground," set in white on dark textured ground — picturing the literal image of broken ground. On the exterior, an oversized, ghosted "RE:BUILD" wordmark subtly lifts from the black texture, reinforcing the sophisticated, understated quality of the dark palette while still leaving the gold sector stripe as the one clear moment of color and hierarchy.</p>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-6 align-content-center">
+                        <img src="Images/Tekna-Box3.png" alt="Tekna" width="100%">
+                    </div>
+                </div>
+
+            
+           
            
             
     </div>
