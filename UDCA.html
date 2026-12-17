@@ -10,12 +10,38 @@
         
         <style>
             
-            .Banner {
-                background-image: url(Images/UDCA-Banner.png);
-                background-size:cover;
-                background-position:fixed;
-                height:15rem;
-            }
+           /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
+.case-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top,
+            rgba(16, 34, 63, 0.92) 0%,
+            rgba(16, 34, 63, 0.65) 35%,
+            rgba(16, 34, 63, 0) 100%),
+        rgba(16, 34, 63, 0);
+}
+
+.case-hero-content {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    max-width: 900px;
+}
+
+.case-hero-title {
+    font-family: "commuters-sans", sans-serif;
+    font-size: clamp(2.25rem, 6vw, 5rem);
+    line-height: 1;
+    margin: 0;
+    text-wrap: balance;
+    
+}
+
+.case-hero-subtitle {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+}
 
               .Contact{
                 color:white;
@@ -192,16 +218,14 @@ function closeNav() {
                 </div>
             </div>
 
-            <div class=" row p-3 p-md-5" id="Logo">
-  <div class="col-12">
-  
-      <img src="Images/UDCA-Secondary.png" alt="...">
-    </div>
-    <div class="col-12">
-       <img src="Images/UDCA-Submark.png" alt="...">
-     
-    </div>
-  </div>
+            <div class="row justify-content-center p-3 p-md-5" >
+              <div class="col-12">
+                <img src="Images/UDCA-Secondary.png" alt="...">
+              </div>
+             <div class="col-12">
+               <img src="Images/UDCA-Submark.png" alt="...">
+              </div>
+            </div>
 
             
            
