@@ -10,13 +10,7 @@
         
         <style>
             
-        .Banner {
-                background-image: url(Images/Olney-Banner.png);
-                background-size:cover;
-                background-position:fixed;
-                height:15rem;
-            }
-            
+   
             .Olneybtn{
                 width: 100%;
                 border-width: medium;
@@ -53,19 +47,7 @@
             }
 
              
-            .sidebar {
-            font-family:"commuters-sans", sans-serif;
-              height: 100%;
-              width: 0;
-              position: fixed;
-              z-index: 1;
-              top: 0;
-              left: 0;
-            background-color:#334f9e;
-              overflow-x: hidden;
-              transition: 0.5s;
-              padding-top: 110px;
-            }
+            
 
             .sidebar a {
               padding: 8px 8px 8px 32px;
@@ -101,6 +83,39 @@
             .openbtn:hover {
               background-color:#cfda60;
             }
+
+            /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
+.case-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top,
+            rgba(16, 34, 63, 0.92) 0%,
+            rgba(16, 34, 63, 0.65) 35%,
+            rgba(16, 34, 63, 0) 100%),
+        rgba(16, 34, 63, 0);
+}
+
+.case-hero-content {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    max-width: 900px;
+}
+
+.case-hero-title {
+    font-family: "commuters-sans", sans-serif;
+    font-size: clamp(2.25rem, 6vw, 5rem);
+    line-height: 1;
+    margin: 0;
+    text-wrap: balance;
+    
+}
+
+.case-hero-subtitle {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+}
         
         </style>
     </head>
@@ -174,37 +189,53 @@ function closeNav() {
 
         
         <div id="main">
-  <button class="openbtn" onclick="openNav()">☰ Olney Outlaws Gallery</button> 
+  <button class="openbtn" onclick="openNav()">☰</button> 
             
-                <div class="row">
-                    <div class="col-12 Banner"></div>
+
+<header class="case-hero" style="--hero-image: url(Images/Olney-Banner.png)">
+    <div class="case-hero-content">
+        <h1 class="case-hero-title">Olney Outlaws</h1>
+        
+    </div>
+</header>
+            
+            <div class="row justify-content-center p-3 p-md-5" style="background-color: #10223f">
+                
+                <div class="col-12 text-white">
+                    <h4 class="case-hero-subtitle">Brand identity and Social Media Graphics</h4>
+                    <hr>
+                    <p>A teammate and I worked to create this organization after recognizing a divide between students athletes and others. Few students attended any university games and fellow teams did not support one another. We looked at surrounding Philadelphia schools such as Villanova or Temple and what we found, was that they had student section organizations. From there, the Olney Outlaws began.
+                    I collaborated with La Salle's Athletic Department to create a mascot/logo and a social media presence.</p>
+                   
                 </div>
+              
+                
+            </div>
+
+            
+            
                 <div class="row justify-content-around p-5">
                     <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <h2 class="Title">Olney Outlaws Branding</h2>
+                    <h4 class="case-hero-subtitle">Branding</h4>
+                        <hr>
                         <p>The Olney Outlaws is LaSalle’s new student section organization, created by a teammate and I to bring energy, spirit, and a unified identity to Explorer gamedays. In creating the logo, I aimed to capture a free-spirited energy that embodies the Philly grit. Along with that, I aimed for a recognizable identity that feels both fierce and familiar withe LaSalle's mascot.</p>
-                        <p>A teammate and I worked to create this organization after recognizing a divide between students athletes and others. Few people attended games and fellow teams did not support one another. We looked at surrounding schools such as Villanova or Temple and what we found, was that they had student section orgs. From there, the Olney Outlaws were born. </p>
+                        <h4 class="case-hero-subtitle">Constraints</h4>
+                        <hr>
+                        <p>One of the biggest challenges I faced when designing the logo is creating something different enough from the existing LaSalle Explorer, yet still recognizeable among students.</p>
+                       <h4 class="case-hero-subtitle">Solutions</h4>
+                        <hr>
+                        <p>I worked alongside the Athletic Department to gain feedback and understanding of what specific elements needed to change from the existing logo. For example, his attire must be different. Hence, I added the vest, Cowboy hat, and the bandana to cover his face.</p>
+                        <p>Some other changes that needed to be made were either of his hands. In the legacy logo, one hand is holding a telescope while the other is holding a flag. In this logo, he holds his hat, to shield his face and almost hide his identity. In the other hand, he holds a street sign that marks the intersection of 20th and Olney, the heart of LaSalle.</p>
                     </div>
                     <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
                         <img src="Images/Olney-Image9.png" alt="Olney" width="100%">
                     </div>
                 </div>
+               
                 <div class="row justify-content-around p-5">
                     <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                        <h2>Constraints</h2>
-                        <p>One of the biggest challenges I faced when designing the logo is creating something different enough from the existing LaSalle Explorer, yet still recognizeable among students.</p>
-                        <h2>Solutions</h2>
-                        <p></p>
-                        <p>I worked alongside the Athletic Department to gain feedback and understanding of what specific elements needed to change from the existing logo. For example, his attire must be different. Hence, I added the vest, Cowboy hat, and the bandana to cover his face.</p>
-                        <p>Some other changes that needed to be made were either of his hands. In the legacy logo, one hand is holding a telescope while the other is holding a flag. In this logo, he holds his hat, to shield his face and almost hide his identity. In the other hand, he holds a street sign that marks the intersection of 20th and Olney, the heart of LaSalle.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                        <img src="Images/Olney-Image1.png" alt="Olney" width="100%">
-                    </div>
-                </div>
-                <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                        <h2>Success</h2>
+                        <h4 class="case-hero-subtitle">Success</h4>
+                        <hr>
                         <p>This project has proven to be one of my favorites, not for its design work but because of its impact.</p>
                         <p>The club had a slow start the first year. There was little improvement to game attendance. However in the second year, the numbers have multiplied and the club has recieved great positive feedback. So much that the Philly Inquirer wrote articles about the organization and we made headlines from bringing banners back to the Big 5.</p>
                     <div class="col">
@@ -220,10 +251,11 @@ function closeNav() {
                         <h2 class="Title">Social Media</h2>
                         <p>The purpose of the posts was to announce student-section themes and contests. My goal was to unite the explorer fan community and elevate the game-day experience by driving participation and attendance. I focused on creating cohesive, eye-catching content that had the gritty outlaw look.</p>
                     
-                        <h2>Constraints</h2>
+                        <h4 class="case-hero-subtitle">Constraints</h4>
+                        <hr>
                         <p>One of the biggest challenges of being Social Media Chair for the Olney Outlaws was building engagement and awareness for a brand-new student organization.</p>
-                        <h2>Solutions</h2>
-                        <p></p>
+                        <h4 class="case-hero-subtitle">Solutions</h4>
+                        <hr>
                         <p>I focused on making content not only visually appealing but also compelling enough to encourage participation and establish a consistant voice. I found that using a variety of different sports and people in the graphics drove engagement.</p>
                         <p>Today, the instagram has grown to a little under 1,000 followers and the organization does a number of giveaways and challenges to drive student energy. It has been great to see how it has evolved into something so impactful!</p>
                         
