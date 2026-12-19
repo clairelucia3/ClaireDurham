@@ -1,403 +1,230 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Portfolio</title>
-        <link rel="stylesheet" href="styles.css" />
-       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
-        
-        <style>
-        
-            .Banner {
-                background-image: url(Images/LiveWireBanner.png);
-                background-size:cover;
-                background-position:fixed;
-                height:15rem;
-            }
-             .Contact{
-                color:white;
-                width: 100%;
-                border-width: medium;
-                border-color:#cfda60;
-                border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
-                font-size: 1rem;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .Contact:hover{
-                color:#10223f;
-                background-color:#cfda60;
-                transform: scale(1.05);
-            }
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Social media templates and a white paper template for LiveWire, a wire harness design software company. A case study by Claire Durham.">
+<title>LiveWire | Claire Durham</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
+<link rel="stylesheet" href="styles.css" />
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:110px}
+.navbar-brand img{width:200px;padding:.5rem}
+@media(min-width:768px){.navbar-brand img{width:300px}}
 
-             .sidebar {
-            font-family:"commuters-sans", sans-serif;
-              height: 100%;
-              width: 0;
-              position: fixed;
-              z-index: 1;
-              top: 0;
-              left: 0;
-            background-color:#334f9e;
-              overflow-x: hidden;
-              transition: 0.5s;
-              padding-top: 110px;
-            }
+.case-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(320px,60vh,640px);background:var(--hero-image) center/cover;color:#fff;isolation:isolate}
+.case-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(16,34,63,.92) 0%,rgba(16,34,63,.65) 35%,rgba(16,34,63,0) 100%)}
+.case-hero-content{padding:clamp(1.5rem,5vw,3.5rem);max-width:900px}
+.case-hero-title{font-family:"commuters-sans",sans-serif;font-size:clamp(2.25rem,6vw,5rem);line-height:1;margin:0;text-wrap:balance}
+.case-hero-subtitle{margin:.75rem 0 0;font-size:clamp(1rem,2vw,1.35rem)}
 
-            .sidebar a {
-              padding: 8px 8px 8px 32px;
-              text-decoration: none;
-              font-size: 25px;
-              color:white;
-              display: block;
-              transition: 0.3s;
-            }
+.case-subnav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;padding:1rem;background:#f1f2f1;font-family:"commuters-sans",sans-serif}
+.case-subnav a{color:#10223f;text-decoration:none;font-size:1.1rem}
+.case-subnav a:hover{color:#334f9e}
 
-            .sidebar a:hover {
-              color:#cfda60;
-            }
+.section{padding:clamp(2rem,6vw,5rem) clamp(1rem,5vw,4rem)}
+.section--navy{background:#10223f;color:#fff}
+.section--light{background:#f1f2f1}
+.section-inner{max-width:1200px;margin-inline:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.split--top{align-items:start}
+/* Template images: as many columns as fit, never narrower than 240px */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(1.5rem,4vw,2.5rem);align-items:start}
+/* The seamless carousel: slides touch so the continuous grid shows */
+.gallery--seamless{gap:0}
+.split img,.gallery img{display:block;width:100%;height:auto}
+@media(max-width:991px){.split{grid-template-columns:1fr}}
 
-            .sidebar .closebtn {
-              position: absolute;
-              top: 100px;
-              right: 25px;
-              font-size: 36px;
-              margin-left: 50px;
-            }
+.prose{max-width:65ch}
+.section-heading{font-family:"commuters-sans",sans-serif;font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;margin:0}
+.sub-heading{font-family:"commuters-sans",sans-serif;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;margin:1.75rem 0 0;color:inherit}
+.prose>.sub-heading:first-child{margin-top:0}
+.section-rule{width:4rem;margin:.75rem 0 1.25rem;border:0;border-top:3px solid #cfda60;opacity:1}
 
-            .openbtn {
-               z-index: 9999;
-              font-family:"commuters-sans", sans-serif;
-              font-size: 20px;
-              background-color:#79abdc;
-              padding: 10px 15px;
-              border: none;
-              position: fixed;
-            }
+.Contact{color:#fff;width:100%;border-width:medium;border-color:#cfda60;border-radius:20px;background:#10223f;font-family:"commuters-sans",sans-serif;font-size:1rem;transition-property:inherit;transition-duration:.5s}
+.Contact:hover{color:#10223f;background:#cfda60;transform:scale(1.05)}
+</style>
+</head>
+<body>
 
-            .openbtn:hover {
-              background-color:#cfda60;
-            }
-        
-        </style>
-    </head>
-    
-    <body>
-        
-       
-      <nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">
-                    <img class="img-fluid object-fit-cover p-3" src="Images/LogoV2White.png" alt="logo" width="300px">
-                </a>
-                <button
-                    class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasNavbar"
-                    aria-controls="offcanvasNavbar"
-                    aria-expanded="false"
-                    aria-label="Toggle Navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div
-                    class="offcanvas offcanvas-end"
-                    tabindex="-1"
-                    id="offcanvasNavbar"
-                    aria-labelledby="offcanvasNavbarLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="Gallery.html" ><h3>Case Studies</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AboutMe.html"><h3>About</h3></a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        
+<nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+</div>
+<div class="offcanvas-body">
+<ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="Gallery.html"><h3>Case Studies</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AboutMe.html"><h3>About</h3></a></li>
+</ul>
+</div>
+</div>
+</div>
+</nav>
 
-            
-            <div id="mySidebar" class="sidebar">
-  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" style="color:white">X</a>
-  <a href="#Top">Social Media Templates</a>
-  <a href="#Point2">White Paper</a>
-  <a href="Gallery.html">Back</a>
+<header class="case-hero" style="--hero-image:url('Images/LiveWireBanner.png')">
+<div class="case-hero-content">
+<h1 class="case-hero-title">LiveWire</h1>
+<p class="case-hero-subtitle">Social media templates and a white paper template</p>
+</div>
+</header>
+
+<nav class="case-subnav" aria-label="Case study sections">
+<a href="#Overview">Overview</a>
+<a href="#Social">Social Media</a>
+<a href="#WhitePaper">White Paper</a>
+<a href="Gallery.html">&larr; All case studies</a>
+</nav>
+
+<main>
+
+<section class="section section--navy" id="Overview">
+<div class="section-inner split">
+<div class="prose">
+<h2 class="section-heading">Overview</h2>
+<hr class="section-rule">
+<p>LiveWire is a wire harness software design tool that engineers use to save time while building cables and wire harnesses.</p>
+<p>The brand uses some very vibrant colors, and it was important that the right shades were used. This lets the colors keep their eye-catching quality without losing legibility. I also had to consider whether a post was image based or text focused. I made sure the neon green worked on both light and dark backgrounds, and that there were many options for posts that varied in text length, image size, single slides, and carousels.</p>
+</div>
+<img src="Images/LiveWire-Image-13.png" alt="LiveWire social post: an engineer in a hard hat holding a laptop, framed by the neon green LiveWire logo pattern">
+</div>
+</section>
 
 
+<section class="section" id="Social">
+<div class="section-inner">
+<div class="prose">
+<h2 class="section-heading">Social Media</h2>
+<hr class="section-rule">
+<p>They asked for a variety of social media templates to be posted on their LinkedIn. I created styled image frames, seamless carousels, and posts centered around either copy or images. Templates were made in Adobe Illustrator and include multiple color variations.</p>
+</div>
+</div>
+</section>
 
+<section class="section section--light pt-0">
+<div class="section-inner">
+<div class="prose">
+<h3 class="sub-heading">Seamless Carousels</h3>
+<hr class="section-rule">
+<p>Social carousels often have a set slide count, and since they did not give slide-number specifics, I made this template a repeatable grid so they can add or cut slides based on what the post needs.</p>
+</div>
+<div class="gallery gallery--seamless">
+<img src="Images/LiveWire-Image-2.png" alt="Seamless carousel slide 1: “100% traceability in every harness”">
+<img src="Images/LiveWire-Image-3.png" alt="Seamless carousel slide 2">
+<img src="Images/LiveWire-Image-4.png" alt="Seamless carousel slide 3">
+<img src="Images/LiveWire-Image-5.png" alt="Seamless carousel slide 4">
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-inner">
+<div class="prose">
+<h3 class="sub-heading">Styled Frames</h3>
+<hr class="section-rule">
+<p>Here I was considering an image-focused post instead of one focused on text. This allows LiveWire to share an image without neglecting the brand. In some cases, I left a small space for a caption or text along with the image. I also made sure to include multiple color options for variety.</p>
+</div>
+<div class="gallery">
+<img src="Images/LiveWire-Image-11.png" alt="Styled frame with two engineers at a laptop and the caption “Reduce the wire harness build times up to 50%”">
+<img src="Images/LiveWire-Image-10.png" alt="Styled frame, second color option">
+<img src="Images/LiveWire-Image-12.png" alt="Styled frame, third color option">
+</div>
+</div>
+</section>
+
+<section class="section section--light">
+<div class="section-inner">
+<div class="prose">
+<h3 class="sub-heading">Carousels</h3>
+<hr class="section-rule">
+<p>Unlike the first carousel, this set of templates includes a timeline at the top that shows which slide you are on in the deck. It is specific to 4 slides. I also considered space for an image below the text.</p>
+</div>
+<div class="gallery">
+<img src="Images/LiveWire-Image-6.png" alt="Timeline carousel slide 1">
+<img src="Images/LiveWire-Image-7.png" alt="Timeline carousel slide 2">
+<img src="Images/LiveWire-Image-8.png" alt="Timeline carousel slide 3">
+<img src="Images/LiveWire-Image-9.png" alt="Timeline carousel slide 4: “You are now at the forefront of harness design”">
+</div>
+</div>
+</section>
+
+
+<section class="section" id="WhitePaper">
+<div class="section-inner split">
+<div class="prose">
+<h2 class="section-heading">White Paper Template</h2>
+<hr class="section-rule">
+<p>I designed a reusable white paper template for LiveWire, a wire harness design software used by engineers to streamline cable and harness development. Because the audience is highly technical, the design needed to prioritize clarity and credibility over decoration: a clean typographic hierarchy, consistent treatment for diagrams and callouts, and generous white space to keep dense technical content scannable. Built as a template rather than a one-off document, the system lets LiveWire maintain a consistent, professional look across future white papers without starting from scratch each time.</p>
+</div>
+<img src="Images/Livewire-WhitePaper-11.png" alt="A printed LiveWire white paper held open, showing the cover and contents page">
+</div>
+</section>
+
+<section class="section section--light">
+<div class="section-inner">
+<div class="split split--top">
+<div class="prose">
+<h3 class="sub-heading">Constraints</h3>
+<hr class="section-rule">
+<p>One challenge with white papers is that they are extremely text heavy, so hierarchy is very important. Another is that the template needed to accommodate technical diagrams, screenshots, and data. It also had to work as a repeatable template for multiple future white papers, not just one document.</p>
+</div>
+<div class="prose">
+<h3 class="sub-heading">Solutions</h3>
+<hr class="section-rule">
+<p>To ensure the text guided the viewer’s eye from the main title down to supporting details, I varied font sizes, used bold colors and highlights, and applied generous amounts of negative space. To make it reusable, I left space for case studies, graphs, images, and more.</p>
+</div>
+</div>
+<div class="gallery">
+<img src="Images/Livewire-WhitePaper-1.png" alt="White paper template, page 1">
+<img src="Images/Livewire-WhitePaper-2.png" alt="White paper template, page 2">
+<img src="Images/Livewire-WhitePaper-3.png" alt="White paper template, page 3">
+<img src="Images/Livewire-WhitePaper-4.png" alt="White paper template, page 4">
+<img src="Images/Livewire-WhitePaper-5.png" alt="White paper template, page 5">
+<img src="Images/Livewire-WhitePaper-6.png" alt="White paper template, page 6">
+<img src="Images/Livewire-WhitePaper-7.png" alt="White paper template, page 7">
+<img src="Images/Livewire-WhitePaper-8.png" alt="White paper template, page 8">
+<img src="Images/Livewire-WhitePaper-9.png" alt="White paper template, page 9">
+<img src="Images/Livewire-WhitePaper-10.png" alt="White paper template, page 10">
+</div>
+</div>
+</section>
+
+</main>
+
+<div class="container-fluid" style="background-color:#10223f">
+<div class="row justify-content-center py-5">
+<div class="col-10 align-content-center text-center text-white"><h2 class="Title">Let&rsquo;s work Together!</h2></div>
+</div>
+<div class="row justify-content-center">
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a></div>
+</div>
+<div class="row p-3 justify-content-center">
+<div class="col text-center"><a class="navbar-brand text-light" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"></a></div>
+</div>
 </div>
 
-
-<script>
-function openNav() {
-  document.getElementById("mySidebar").style.width = "250px";
-  document.getElementById("main").style.marginLeft = "250px";
-}
-
-function closeNav() {
-  document.getElementById("mySidebar").style.width = "0";
-  document.getElementById("main").style.marginLeft= "0";
-}
-</script>
-
-        
-        <div id="main">
-  <button class="openbtn" onclick="openNav()">☰ LiveWire Gallery</button> 
-            
-            <div class="row">
-                <div class="col-12 Banner"></div>
-            </div>
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <h2 class="Title">LiveWire</h2>
-                    <p>LiveWire is a wire harness software design tool that is used by engineers to save time while building cables or wire harnesses.</p>
-                        <p>The brand uses some very vibrant colors and it was important that the right shades were being used. This allows the colors to keep their eye-catching ability without losing their legibility. I also had to consider if the post was image based or text focused. I made sure to that the neon green was being used for both light and dark backgrounds. I also made sure that there many options of posts that varied in text length, image size, singular slides and carousels.</p>
-                 
-                    
-               <div class="col-12">
-                    <h2>Social Media</h2>
-                   <hr class="line">
-                    <p> They asked for a variety of social media templates to be posted on their LinkedIn.
-                    I created styled image frames, seamless carousels, and posts that were centered around copy or images. Templates were made in Adobe Illustrator and included multiple variations of color. </p>
-                </div>
-                
-                </div>
-                
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/LiveWire-Image-13.png" alt="LiveWire" width="100%">
-                </div>
-            </div>
-                
-    
-
-            
-            <div class="row justify-content-around p-5">
-                 <div class="col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                        <h2>Seamless Carousels</h2>
-                    <hr class="line">
-                        <p>Social carousels often have a set slide count and since they did not give slide number specifics, I made this template to be a repeatable grid so that they can add or cut slides based on what the post needs.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-6 col-lg-4 col-xl-4 align-content-center">
-                        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                          <img src="Images/LiveWire-Image-2.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-3.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-4.png" class="d-block w-100" alt="...">
-                                        </div>
-                                           <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-5.png" class="d-block w-100" alt="...">
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                        </div>
-                    </div>
-                </div>
-            <div class="row justify-content-around p-5">
-                 <div class="col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                        <h2>Styled Frames</h2>
-                    <hr class="line">
-                        <p>In this case, I was considering a image-focused post instead of focusing on text. This allows LiveWire to share an image without neglecting the brand. In some cases, I left a small space for a caption or text along with the image. I also made sure to include multiple color options for variety.</p>
-                    </div>
-                 <div class="col-sm-12 col-md-6 col-lg-4 col-xl-4 align-content-center">
-                    <div id="carousel2" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                          <img src="Images/LiveWire-Image-11.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-10.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-12.png" class="d-block w-100" alt="...">
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel2" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel2" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                            </div>
-                    </div>
-            </div>
-            
-                <div class="row justify-content-around p-5">
-                 <div class="col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                        <h2>Carousels</h2>
-                    <hr class="line">
-                        <p>Unlike the first carousel, this slide of templates includes a timeline at the top that references what slide you are on in the deck. It is specific to 4 slides. I also considered space for an image below the text.</p>
-                    </div>
-                     <div class="col-sm-12 col-md-6 col-lg-4 col-xl-4 align-content-center">
-                        <div id="carousel" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                          <img src="Images/LiveWire-Image-6.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-7.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-8.png" class="d-block w-100" alt="...">
-                                        </div>
-                                           <div class="carousel-item">
-                                          <img src="Images/LiveWire-Image-9.png" class="d-block w-100" alt="...">
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                            </div>
-                        </div>
-                    </div>
-
-            <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6" id="Point2">
-                        <h2 class="Title">White Paper Template</h2>
-                        <p>Designed a reusable white paper template for LiveWire, a wire harness design software used by engineers to streamline cable and harness development. Because the audience is highly technical, the design needed to prioritize clarity and credibility over decoration — a clean typographic hierarchy, consistent treatment for diagrams and callouts, and generous white space to keep dense technical content scannable. Built as a template rather than a one-off document, the system lets LiveWire maintain a consistent, professional look across future white papers without starting from scratch each time.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
-                        <img src="Images/Livewire-WhitePaper-11.png" alt="Mama" width="100%">
-                    </div>
-            </div>
-            <div class="row justify-content-around p-5" style="background-color:#F1F2F1">
-                <div class="col-sm-10 col-md-6 col-lg-6 col-xl-6">
-                    <h2>Constraints</h2>
-                        <p>One challenge with White Papers is that it is extremely text heavy and hierarchy is very important. Another is that it needed to accommodate technical diagrams, screenshots, or data. And it also had to work as a repeatable template for multiple future white papers, not just one document</p>
-                        <h2>Solutions</h2>
-                        <p>To ensure that the text guided the viewer’s eye from the main title down to supporting details, I varied font sizes, bold colors/highlights and applied generous amounts of negative space. And to ensure that it was reuable, I left space for
-                        case studies, graphs, images and more.</p>
-                </div>
-                <div class="col-sm-12 col-md-6 col-lg-4 col-xl-4">
-                    <div id="carousel3" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                          <div class="carousel-item active">
-                                          <img src="Images/Livewire-WhitePaper-1.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-2.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-3.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-4.png" class="d-block w-100" alt="...">
-                                        </div>
-                                           <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-5.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-6.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-7.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-8.png" class="d-block w-100" alt="...">
-                                        </div>
-                                           <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-9.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/Livewire-WhitePaper-10.png" class="d-block w-100" alt="...">
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel3" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel3" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                        </div>
-                </div>
-         </div>
-    </div>
-            
-            
-     
-         <!--This is the FOOTER-->
-        <div container="fluid" style="background-color:#10223f">
-             <div class="row justify-content-center py-5">
-                <div class="col-10 align-content-center text-center text-white">
-                     <h2 class="Title"> Let’s work Together!</h2>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                    <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
-                        </div>
-                         <div class="col-8 p-2">
-                            <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
-                      </div>
-                </div>
-
-                <div class="row p-3 justify-content-center">
-                    <div class="col text-center">
-                        <a class="navbar-brand text-light" href="index.html">
-                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"/></a>
-                    </div>
-                </div>
-                 
-        </div>
-        
-        <!-- Image3 Modal-->
-        <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="Resume" aria-hidden="true">
-  <div class="modal-dialog  modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-<img src="Images/Resume.png" width="100%">
-      </div>
-    </div>
-  </div>
+<div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body"><img src="Images/Resume.png" width="100%" alt="Claire Durham's resume"></div>
+</div>
+</div>
 </div>
 
-        
-    </body>
-</html>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
