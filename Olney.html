@@ -1,340 +1,204 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Portfolio</title>
-        <link rel="stylesheet" href="styles.css" />
-       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
-        
-        <style>
-            
-   
-            .Olneybtn{
-                width: 100%;
-                border-width: medium;
-                border-color:#79abdc;
-                border-radius: 20px;
-                background-color:transparent;
-                font-family:"commuters-sans", sans-serif;
-                transition-property: inherit;
-                transition-duration: 0.4s;
-            }
-            
-            .Olneybtn:hover{
-                background-color:#79abdc;
-                transform: scale(1.05);
-            }
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Brand identity and social media graphics for the Olney Outlaws, La Salle University's student section. A case study by Claire Durham.">
+<title>Olney Outlaws | Claire Durham</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
+<link rel="stylesheet" href="styles.css" />
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:110px}
+.navbar-brand img{width:200px;padding:.5rem}
+@media(min-width:768px){.navbar-brand img{width:300px}}
 
-             .Contact{
-                color:white;
-                width: 100%;
-                border-width: medium;
-                border-color:#cfda60;
-                border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
-                font-size: 1rem;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .Contact:hover{
-                color:#10223f;
-                background-color:#cfda60;
-                transform: scale(1.05);
-            }
+.case-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(320px,60vh,640px);background:var(--hero-image) center/cover;color:#fff;isolation:isolate}
+.case-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(16,34,63,.92) 0%,rgba(16,34,63,.65) 35%,rgba(16,34,63,0) 100%)}
+.case-hero-content{padding:clamp(1.5rem,5vw,3.5rem);max-width:900px}
+.case-hero-title{font-family:"commuters-sans",sans-serif;font-size:clamp(2.25rem,6vw,5rem);line-height:1;margin:0;text-wrap:balance}
+.case-hero-subtitle{margin:.75rem 0 0;font-size:clamp(1rem,2vw,1.35rem)}
 
-             
-            
+.case-subnav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;padding:1rem;background:#f1f2f1;font-family:"commuters-sans",sans-serif}
+.case-subnav a{color:#10223f;text-decoration:none;font-size:1.1rem}
+.case-subnav a:hover{color:#334f9e}
 
-            .sidebar a {
-              padding: 8px 8px 8px 32px;
-              text-decoration: none;
-              font-size: 25px;
-              color:white;
-              display: block;
-              transition: 0.3s;
-            }
+.section{padding:clamp(2rem,6vw,5rem) clamp(1rem,5vw,4rem)}
+.section--navy{background:#10223f;color:#fff}
+.section--light{background:#f1f2f1}
+.section-inner{max-width:1200px;margin-inline:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.split--top{align-items:start}
+.stack{display:grid;gap:clamp(1rem,3vw,2rem);align-items:start}
+/* Posts: as many columns as fit, never narrower than 320px */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(2rem,5vw,3.5rem);align-items:start}
+.split img,.stack img,.gallery img{display:block;width:100%;height:auto}
+.limit{max-width:420px;margin-inline:auto}
+@media(max-width:991px){.split{grid-template-columns:1fr}}
 
-            .sidebar a:hover {
-              color:#cfda60;
-            }
+.prose{max-width:65ch}
+.section-heading{font-family:"commuters-sans",sans-serif;font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;margin:0}
+.sub-heading{font-family:"commuters-sans",sans-serif;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;margin:1.75rem 0 0;color:inherit}
+.prose>.sub-heading:first-child{margin-top:0}
+.section-rule{width:4rem;margin:.75rem 0 1.25rem;border:0;border-top:3px solid #cfda60;opacity:1}
 
-            .sidebar .closebtn {
-              position: absolute;
-              top: 100px;
-              right: 25px;
-              font-size: 36px;
-              margin-left: 50px;
-            }
+.Olneybtn{width:100%;max-width:420px;border-width:medium;border-color:#334f9e;border-radius:20px;background:transparent;font-family:"commuters-sans",sans-serif;transition-property:inherit;transition-duration:.4s}
+.Olneybtn:hover{background:#334f9e;color:#fff;transform:scale(1.05)}
 
-            .openbtn {
-              z-index: 9999;
-              font-family:"commuters-sans", sans-serif;
-              font-size: 20px;
-              background-color:#79abdc;
-              padding: 10px 15px;
-              border: none;
-              position: fixed;
-            }
+.Contact{color:#fff;width:100%;border-width:medium;border-color:#cfda60;border-radius:20px;background:#10223f;font-family:"commuters-sans",sans-serif;font-size:1rem;transition-property:inherit;transition-duration:.5s}
+.Contact:hover{color:#10223f;background:#cfda60;transform:scale(1.05)}
+</style>
+</head>
+<body>
 
-            .openbtn:hover {
-              background-color:#cfda60;
-            }
-
-            /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
-.case-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(to top,
-            rgba(16, 34, 63, 0.92) 0%,
-            rgba(16, 34, 63, 0.65) 35%,
-            rgba(16, 34, 63, 0) 100%),
-        rgba(16, 34, 63, 0);
-}
-
-.case-hero-content {
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    max-width: 900px;
-}
-
-.case-hero-title {
-    font-family: "commuters-sans", sans-serif;
-    font-size: clamp(2.25rem, 6vw, 5rem);
-    line-height: 1;
-    margin: 0;
-    text-wrap: balance;
-    
-}
-
-.case-hero-subtitle {
-    margin: 0.75rem 0 0;
-    font-size: clamp(1rem, 2vw, 1.35rem);
-}
-        
-        </style>
-    </head>
-    
-    <body>
-        
-         <nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">
-                    <img class="img-fluid object-fit-cover p-3" src="Images/LogoV2White.png" alt="logo" width="300px">
-                </a>
-                <button
-                    class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasNavbar"
-                    aria-controls="offcanvasNavbar"
-                    aria-expanded="false"
-                    aria-label="Toggle Navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div
-                    class="offcanvas offcanvas-end"
-                    tabindex="-1"
-                    id="offcanvasNavbar"
-                    aria-labelledby="offcanvasNavbarLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="Gallery.html" ><h3>Case Studies</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AboutMe.html"><h3>About</h3></a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        
- <div id="mySidebar" class="sidebar">
-  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" style="color:white">X</a>
-  <a href="#Top">Branding</a>
-  <a href="#Point2">Social Media Templates</a>
-  <a href="Gallery.html">Back</a>
-
-
-
+<nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
 </div>
+<div class="offcanvas-body">
+<ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="Gallery.html"><h3>Case Studies</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AboutMe.html"><h3>About</h3></a></li>
+</ul>
+</div>
+</div>
+</div>
+</nav>
 
-
-<script>
-function openNav() {
-  document.getElementById("mySidebar").style.width = "250px";
-  document.getElementById("main").style.marginLeft = "250px";
-}
-
-function closeNav() {
-  document.getElementById("mySidebar").style.width = "0";
-  document.getElementById("main").style.marginLeft= "0";
-}
-</script>
-
-        
-        <div id="main">
-  <button class="openbtn" onclick="openNav()">☰</button> 
-            
-
-<header class="case-hero" style="--hero-image: url(Images/Olney-Banner.png)">
-    <div class="case-hero-content">
-        <h1 class="case-hero-title">Olney Outlaws</h1>
-        
-    </div>
+<header class="case-hero" style="--hero-image:url('Images/Olney-Banner.png')">
+<div class="case-hero-content">
+<h1 class="case-hero-title">Olney Outlaws</h1>
+<p class="case-hero-subtitle">Brand identity and social media graphics</p>
+</div>
 </header>
-            
-            <div class="row justify-content-center p-3 p-md-5" style="background-color: #10223f">
-                
-                <div class="col-12 text-white">
-                    <h4 class="case-hero-subtitle">Brand identity and Social Media Graphics</h4>
-                    <hr>
-                    <p>A teammate and I worked to create this organization after recognizing a divide between students athletes and others. Few students attended any university games and fellow teams did not support one another. We looked at surrounding Philadelphia schools such as Villanova or Temple and what we found, was that they had student section organizations. From there, the Olney Outlaws began.
-                    I collaborated with La Salle's Athletic Department to create a mascot/logo and a social media presence.</p>
-                   
-                </div>
-              
-                
-            </div>
 
-            
-            
-                <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <h4 class="case-hero-subtitle">Branding</h4>
-                        <hr>
-                        <p>The Olney Outlaws is LaSalle’s new student section organization, created by a teammate and I to bring energy, spirit, and a unified identity to Explorer gamedays. In creating the logo, I aimed to capture a free-spirited energy that embodies the Philly grit. Along with that, I aimed for a recognizable identity that feels both fierce and familiar withe LaSalle's mascot.</p>
-                        <h4 class="case-hero-subtitle">Constraints</h4>
-                        <hr>
-                        <p>One of the biggest challenges I faced when designing the logo is creating something different enough from the existing LaSalle Explorer, yet still recognizeable among students.</p>
-                       <h4 class="case-hero-subtitle">Solutions</h4>
-                        <hr>
-                        <p>I worked alongside the Athletic Department to gain feedback and understanding of what specific elements needed to change from the existing logo. For example, his attire must be different. Hence, I added the vest, Cowboy hat, and the bandana to cover his face.</p>
-                        <p>Some other changes that needed to be made were either of his hands. In the legacy logo, one hand is holding a telescope while the other is holding a flag. In this logo, he holds his hat, to shield his face and almost hide his identity. In the other hand, he holds a street sign that marks the intersection of 20th and Olney, the heart of LaSalle.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                        <img src="Images/Olney-Image9.png" alt="Olney" width="100%">
-                    </div>
-                </div>
-               
-                <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                        <h4 class="case-hero-subtitle">Success</h4>
-                        <hr>
-                        <p>This project has proven to be one of my favorites, not for its design work but because of its impact.</p>
-                        <p>The club had a slow start the first year. There was little improvement to game attendance. However in the second year, the numbers have multiplied and the club has recieved great positive feedback. So much that the Philly Inquirer wrote articles about the organization and we made headlines from bringing banners back to the Big 5.</p>
-                    <div class="col">
-                                <a class="btn Olneybtn" href="https://www.inquirer.com/college-sports/la-salle/la-salle-olney-outlaws-explorers-john-glaser-arena-20241114.html" style="font-family:Roboto Mono, monospace">Philly Inquirer Article</a>
-                            </div>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                        <img src="Images/Olney-Image2.png" alt="Olney" width="100%">
-                    </div>
-                </div>
-                <div class="row justify-content-around  p-5" id="Point2">
-                    <div class="col-sm-12 col-md-12 col-lg-5 py-3 align-content-center">
-                        <h2 class="Title">Social Media</h2>
-                        <p>The purpose of the posts was to announce student-section themes and contests. My goal was to unite the explorer fan community and elevate the game-day experience by driving participation and attendance. I focused on creating cohesive, eye-catching content that had the gritty outlaw look.</p>
-                    
-                        <h4 class="case-hero-subtitle">Constraints</h4>
-                        <hr>
-                        <p>One of the biggest challenges of being Social Media Chair for the Olney Outlaws was building engagement and awareness for a brand-new student organization.</p>
-                        <h4 class="case-hero-subtitle">Solutions</h4>
-                        <hr>
-                        <p>I focused on making content not only visually appealing but also compelling enough to encourage participation and establish a consistant voice. I found that using a variety of different sports and people in the graphics drove engagement.</p>
-                        <p>Today, the instagram has grown to a little under 1,000 followers and the organization does a number of giveaways and challenges to drive student energy. It has been great to see how it has evolved into something so impactful!</p>
-                        
-                    </div>
-                   <div class="col-sm-12 col-md-12 col-lg-5 py-3 align-content-center">
-                        <img src="Images/Olney-Image5.jpg" alt="Olney" width="100%">
-                    </div>
-               </div>
-                    
-                     
-                
+<nav class="case-subnav" aria-label="Case study sections">
+<a href="#Overview">Overview</a>
+<a href="#Branding">Branding</a>
+<a href="#Success">Success</a>
+<a href="#Social">Social Media</a>
+<a href="Gallery.html">&larr; All case studies</a>
+</nav>
 
-                <div class="row justify-content-around">
-                    <div class="col-sm-12 col-md-12 col-lg-5 py-3 align-content-center">
-                        <img src="Images/Olney-Image4.jpg" alt="Olney" width="100%">
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 py-3 align-content-center">
-                        <img src="Images/Olney-Image6.jpg" width="100%">
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-5 py-3 align-content-center">
-                        <img src="Images/Olney-Image7.jpg" width="100%">
-                    </div>
-                   <div class="col-sm-12 col-md-12 col-lg-5 py-3 align-content-center">
-                        <img src="Images/Olney-Image8.jpg" width="100%">
-                    </div>
-                </div>
-            
-            
-            
-            
-            </div>
-        </div>
-        
-       
-         <!--This is the FOOTER-->
-        <div container="fluid" style="background-color:#10223f">
-             <div class="row justify-content-center py-5">
-                <div class="col-10 align-content-center text-center text-white">
-                     <h2 class="Title"> Let’s work Together!</h2>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                    <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
-                        </div>
-                         <div class="col-8 p-2">
-                            <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
-                      </div>
-                </div>
+<main>
 
-                <div class="row p-3 justify-content-center">
-                    <div class="col text-center">
-                        <a class="navbar-brand text-light" href="index.html">
-                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"/></a>
-                    </div>
-                </div>
-                 
-        </div>
-        
-        <!-- Image3 Modal-->
-        <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="Resume" aria-hidden="true">
-  <div class="modal-dialog  modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-<img src="Images/Resume.png" width="100%">
-      </div>
-    </div>
-  </div>
+<section class="section section--navy" id="Overview">
+<div class="section-inner split split--top">
+<div>
+<h2 class="section-heading">Overview</h2>
+<hr class="section-rule">
 </div>
-            
-    </body>
-</html>
+<div class="prose">
+<p>A teammate and I worked to create this organization after recognizing a divide between student-athletes and other students. Few students attended any university games, and fellow teams did not support one another. We looked at surrounding Philadelphia schools such as Villanova and Temple, and what we found was that they had student section organizations. From there, the Olney Outlaws began.</p>
+<p>I collaborated with La Salle’s Athletic Department to create a mascot and logo and a social media presence.</p>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="Branding">
+<div class="section-inner split split--top">
+<div class="prose">
+<h2 class="section-heading">Branding</h2>
+<hr class="section-rule">
+<p>The Olney Outlaws is La Salle’s new student section organization, created by a teammate and me to bring energy, spirit, and a unified identity to Explorer gamedays. In creating the logo, I aimed to capture a free-spirited energy that embodies Philly grit. Along with that, I aimed for a recognizable identity that feels both fierce and familiar with La Salle’s mascot.</p>
+<h3 class="sub-heading">Constraints</h3>
+<hr class="section-rule">
+<p>One of the biggest challenges I faced when designing the logo was creating something different enough from the existing La Salle Explorer, yet still recognizable among students.</p>
+<h3 class="sub-heading">Solutions</h3>
+<hr class="section-rule">
+<p>I worked alongside the Athletic Department to gain feedback and understanding of what specific elements needed to change from the existing logo. For example, his attire had to be different. Hence, I added the vest, cowboy hat, and the bandana to cover his face.</p>
+<p>Other changes were needed for each of his hands. In the legacy logo, one hand holds a telescope while the other holds a flag. In this logo, he holds his hat to shield his face and almost hide his identity. In the other hand, he holds a street sign that marks the intersection of 20th and Olney, the heart of La Salle.</p>
+</div>
+<div class="stack">
+<img src="Images/Olney-V1.PNG" alt="Primary Olney Outlaws logo: a masked mascot in a blue feathered hat on a yellow circle, with the name curved along the top">
+<img src="Images/Outlaw-V3.png" alt="The Olney Outlaws logo: a masked cowboy on a rearing horse beside a 20th and Olney street sign, on a yellow circle">
+<img src="Images/Olney-Image9.png" alt="Olney Outlaws brand applications: a Dollar Dog Night graphic, a ticket graphic, a phone showing the gameday post, and the logo">
+</div>
+</div>
+</section>
+
+
+<section class="section section--light" id="Success">
+<div class="section-inner split">
+<div class="prose">
+<h2 class="section-heading">Success</h2>
+<hr class="section-rule">
+<p>This project has proven to be one of my favorites, not for its design work but because of its impact.</p>
+<p>The club had a slow start the first year, with little improvement to game attendance. In the second year, however, the numbers multiplied and the club received great positive feedback, so much that the Philadelphia Inquirer wrote articles about the organization and we made headlines for bringing banners back to the Big 5.</p>
+<a class="btn Olneybtn" href="https://www.inquirer.com/college-sports/la-salle/la-salle-olney-outlaws-explorers-john-glaser-arena-20241114.html" target="_blank" rel="noopener">Philly Inquirer Article</a>
+</div>
+<img src="Images/Olney-Image2.png" alt="La Salle Basketball shirt with the Olney Outlaws logo and “20th and Olney Hoops”">
+</div>
+</section>
+
+
+<section class="section" id="Social">
+<div class="section-inner">
+<div class="split split--top">
+<div class="prose">
+<h2 class="section-heading">Social Media</h2>
+<hr class="section-rule">
+<p>The purpose of the posts was to announce student-section themes and contests. My goal was to unite the Explorer fan community and elevate the game-day experience by driving participation and attendance. I focused on creating cohesive, eye-catching content with a gritty outlaw look.</p>
+<h3 class="sub-heading">Constraints</h3>
+<hr class="section-rule">
+<p>One of the biggest challenges of being Social Media Chair for the Olney Outlaws was building engagement and awareness for a brand-new student organization.</p>
+<h3 class="sub-heading">Solutions</h3>
+<hr class="section-rule">
+<p>I focused on making content not only visually appealing but also compelling enough to encourage participation and establish a consistent voice. I found that using a variety of different sports and people in the graphics drove engagement.</p>
+<p>Today, the Instagram has grown to a little under 1,000 followers, and the organization runs a number of giveaways and challenges to drive student energy. It has been great to see how it has evolved into something so impactful!</p>
+</div>
+<img class="limit" src="Images/Olney-SocialMedia.PNG" alt="The Olney Outlaws Instagram feed, a grid of gameday, theme night, and countdown posts">
+</div>
+
+<div class="gallery">
+<img src="Images/Olney-Image5.jpg" alt="Get your ticket graphic for Saturday’s game against Rhode Island, white out theme">
+<img src="Images/Olney-Image4.jpg" alt="Gameday post with players celebrating, versus Rhode Island, white out theme">
+<img src="Images/Olney-PinkOut.png" alt="Gameday post versus UMass with the women’s basketball bench cheering, pink out theme">
+<img src="Images/Olney-Teamwork.png" alt="“Teamwork talks. The scoreboard listens.” post with two players walking together, white out theme">
+<img src="Images/Olney-Image6.jpg" alt="Dollar Dog Night post with a hot dog labeled Gameday, La Salle versus Fordham">
+<img src="Images/Olney-Image7.jpg" alt="Men’s soccer Game Day Flannel Out post versus VCU">
+<img src="Images/Olney-Image8.jpg" alt="Senior celebration post for women’s water polo versus Villanova">
+</div>
+</div>
+</section>
+
+</main>
+
+<div class="container-fluid" style="background-color:#10223f">
+<div class="row justify-content-center py-5">
+<div class="col-10 align-content-center text-center text-white"><h2 class="Title">Let&rsquo;s work Together!</h2></div>
+</div>
+<div class="row justify-content-center">
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a></div>
+</div>
+<div class="row p-3 justify-content-center">
+<div class="col text-center"><a class="navbar-brand text-light" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"></a></div>
+</div>
+</div>
+
+<div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body"><img src="Images/Resume.png" width="100%" alt="Claire Durham's resume"></div>
+</div>
+</div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
