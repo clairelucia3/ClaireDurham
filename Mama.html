@@ -1,338 +1,212 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Portfolio</title>
-        <link rel="stylesheet" href="styles.css" />
-       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
-        
-        <style>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Brand identity, social media system, and website design for Mama Mir's Kitchen, a family-style meal business in Napoleon, Ohio. A case study by Claire Durham.">
+<title>Mama Mir’s Kitchen | Claire Durham</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
+<link rel="stylesheet" href="styles.css" />
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:110px}
+.navbar-brand img{width:200px;padding:.5rem}
+@media(min-width:768px){.navbar-brand img{width:300px}}
 
-                /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
-.case-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(to top,
-            rgba(16, 34, 63, 0.92) 0%,
-            rgba(16, 34, 63, 0.65) 35%,
-            rgba(16, 34, 63, 0) 100%),
-        rgba(16, 34, 63, 0);
-}
+.case-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(320px,60vh,640px);background:var(--hero-image) center/cover;color:#fff;isolation:isolate}
+.case-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(16,34,63,.92) 0%,rgba(16,34,63,.65) 35%,rgba(16,34,63,0) 100%)}
+.case-hero-content{padding:clamp(1.5rem,5vw,3.5rem);max-width:900px}
+.case-hero-title{font-family:"commuters-sans",sans-serif;font-size:clamp(2.25rem,6vw,5rem);line-height:1;margin:0;text-wrap:balance}
+.case-hero-subtitle{margin:.75rem 0 0;font-size:clamp(1rem,2vw,1.35rem)}
 
-.case-hero-content {
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    max-width: 900px;
-}
+.case-subnav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;padding:1rem;background:#f1f2f1;font-family:"commuters-sans",sans-serif}
+.case-subnav a{color:#10223f;text-decoration:none;font-size:1.1rem}
+.case-subnav a:hover{color:#334f9e}
 
-.case-hero-title {
-    font-family: "commuters-sans", sans-serif;
-    font-size: clamp(2.25rem, 6vw, 5rem);
-    line-height: 1;
-    margin: 0;
-    text-wrap: balance;
-    
-}
+.section{padding:clamp(2rem,6vw,5rem) clamp(1rem,5vw,4rem)}
+.section--navy{background:#10223f;color:#fff}
+.section--light{background:#f1f2f1}
+.section-inner{max-width:1200px;margin-inline:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.split--top{align-items:start}
+.stack,.pair{display:grid;gap:clamp(1rem,3vw,2rem);align-items:start}
+.pair{grid-template-columns:1fr 1fr}
+.pair--center{align-items:center}
+/* Ads: as many columns as fit, never narrower than 320px */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(2rem,5vw,3.5rem);align-items:start}
+.split img,.stack img,.pair img,.gallery img{display:block;width:100%;height:auto}
+.device{max-width:440px;margin-inline:auto}
+@media(max-width:991px){.split{grid-template-columns:1fr}}
+@media(max-width:767px){.pair{grid-template-columns:1fr}}
 
-.case-hero-subtitle {
-    margin: 0.75rem 0 0;
-    font-size: clamp(1rem, 2vw, 1.35rem);
-}
+.prose{max-width:65ch}
+.section-heading{font-family:"commuters-sans",sans-serif;font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;margin:0}
+.sub-heading{font-family:"commuters-sans",sans-serif;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;margin:1.75rem 0 0;color:inherit}
+.prose>.sub-heading:first-child{margin-top:0}
+.section-rule{width:4rem;margin:.75rem 0 1.25rem;border:0;border-top:3px solid #cfda60;opacity:1}
 
-            
-             .Contact{
-                color:white;
-                width: 100%;
-                border-width: medium;
-                border-color:#cfda60;
-                border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
-                font-size: 1rem;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .Contact:hover{
-                color:#10223f;
-                background-color:#cfda60;
-                transform: scale(1.05);
-            }
+.Contact{color:#fff;width:100%;border-width:medium;border-color:#cfda60;border-radius:20px;background:#10223f;font-family:"commuters-sans",sans-serif;font-size:1rem;transition-property:inherit;transition-duration:.5s}
+.Contact:hover{color:#10223f;background:#cfda60;transform:scale(1.05)}
+</style>
+</head>
+<body>
 
-            
-
-            .sidebar a {
-              padding: 8px 8px 8px 32px;
-              text-decoration: none;
-              font-size: 25px;
-              color:white;
-              display: block;
-              transition: 0.3s;
-            }
-
-            .sidebar a:hover {
-              color:#cfda60;
-            }
-
-            .sidebar .closebtn {
-              position: absolute;
-              top: 100px;
-              right: 25px;
-              font-size: 36px;
-              margin-left: 50px;
-            }
-
-            .openbtn {
-              z-index: 9999;
-              font-family:"commuters-sans", sans-serif;
-              font-size: 20px;
-              background-color:#79abdc;
-              padding: 10px 15px;
-              border: none;
-              position: fixed;
-            }
-
-            .openbtn:hover {
-              background-color:#cfda60;
-            }
-        
-        </style>
-    </head>
-    
-    <body>
-        
-         <nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">
-                    <img class="img-fluid object-fit-cover p-3" src="Images/LogoV2White.png" alt="logo" width="300px">
-                </a>
-                <button
-                    class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasNavbar"
-                    aria-controls="offcanvasNavbar"
-                    aria-expanded="false"
-                    aria-label="Toggle Navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div
-                    class="offcanvas offcanvas-end"
-                    tabindex="-1"
-                    id="offcanvasNavbar"
-                    aria-labelledby="offcanvasNavbarLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link active" href="Gallery.html" ><h3>Case Studies</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AboutMe.html"><h3>About</h3></a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        
-
-            <div id="mySidebar" class="sidebar">
-  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" style="color:white">X</a>
-  <a href="#Top">Branding</a>
-  <a href="#Point2">Social Media Templates</a>
-  <a href="#Point3">Web Design</a>
-  <a href="Gallery.html">Back</a>
-
-
-
+<nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
 </div>
+<div class="offcanvas-body">
+<ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="Gallery.html"><h3>Case Studies</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AboutMe.html"><h3>About</h3></a></li>
+</ul>
+</div>
+</div>
+</div>
+</nav>
 
-
-<script>
-function openNav() {
-  document.getElementById("mySidebar").style.width = "250px";
-  document.getElementById("main").style.marginLeft = "250px";
-}
-
-function closeNav() {
-  document.getElementById("mySidebar").style.width = "0";
-  document.getElementById("main").style.marginLeft= "0";
-}
-</script>
-
-        
-        <div id="main">
-  <button class="openbtn" onclick="openNav()">☰</button> 
-
-            <header class="case-hero" style="--hero-image: url(Images/Mama-Banner.png)">
-    <div class="case-hero-content">
-        <h1 class="case-hero-title">Mama Mirs Kitchen</h1>
-        
-    </div>
+<header class="case-hero" style="--hero-image:url('Images/Mama-Banner.png')">
+<div class="case-hero-content">
+<h1 class="case-hero-title">Mama Mir’s Kitchen</h1>
+<p class="case-hero-subtitle">Brand identity, social media system, and web design</p>
+</div>
 </header>
-            
-            <div class="row justify-content-center p-3 p-md-5" style="background-color: #10223f">
-                
-                <div class="col-12 text-white">
-                    <h4 class="case-hero-subtitle">Brand identity, Social Meida System, and Web Design</h4>
-                    <hr>
-                    <p>I had the opportunty to provide graphic design services to a local business called Mama Mir’s. The kitchen sold family-style meals, fresh or frozen. There was a new weekly menu and customers could pre-order with pickups scheduled throughout the week or they could come in to the store to shop directly what was in stock.
-                        The business also offered event catering and space to rent for events. </p>
-                    <p>Mama Mir's is very service based and 100% of the food is made by hand. The business has been providing for Napoleon, Ohio since the business owner sold meals from her home during Covid!</p>
-                </div>
-              
-                
-            </div>
-            
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                    <h4 class="case-hero-subtitle">Branding</h4>
-                    <hr>
-                    <p>I had the opportunty to provide graphic design services to a local business called Mama Mir’s. The kitchen sold family-style meals, fresh or frozen. The business also offered catering and space to rent for events. </p>
-                    <p>Mama Mir's is very service based and 100% of the food is made by hand. The business has been providing for Napoleon, Ohio since the business owner sold meals from her home during Covid!</p>
-              
-                
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                    <img src="Images/Mama-Image1.png" alt="Mama" width="100%">
-                </div>
-            </div>
-           
-                </div>
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
 
-                        <h4 class="case-hero-subtitle">Constraints</h4>
-                    <hr>
-                        <p>One of the biggest challenges I faced when designing the logo was that it was important to the client that the logo was not centered around food.</p>
-                       <h4 class="case-hero-subtitle">Solutions</h4>
-                    <hr>
-                        <p>After much exploration, we landed on the focus of hand-made food that is created with love for community and serving.</p>
-                    
-                    <p>Another obstacle that I faced was that the owner had a non-cohesive color pallete prior to the rebrand that she wanted to stick with. The colors felt very personal to her because they were her kitchen wall colors in her home that she first began the company with.</p>
-                    <p>However, these colors were extremely difficult to work with and were not accessible to all viewers. We were able to land on a color pallete that is very similiar but slightly muted so that it could successfully live in the brand while still paying homage to the owner's original kitchen colors.</p>
-               </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/Mama-Image2.png" alt="Mama" width="100%">
-                </div>
-            </div>
-            <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5" id="Point2">
-                        <h2 class="Title">Social Media</h2>
-                        <p>For Mama Mir’s, I brought the brand to life on social media by creating fun, eye-catching content and advertisements that made people crave more than just food. The ads made them want to be part of the community. From graphics to videos, I highlighted everything from the handmade meals to the catered dishes. My goal was to create a cohesive brand image and social media presence that shows how Mama Mir's convienant meals can bring people together.</p>
-                        <p>I designed a variety of targeted social media ads for Mama Mir’s Kitchen, from promoting space rentals and back-to-school meal prep for busy families to showcasing catering for sports teams and special events.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                        <img src="Images/MamaMirsAd1.png" alt="Mama" width="100%">
-                    </div>
-            </div>
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <h4 class="case-hero-subtitle">Constraints</h4>
-                    <hr>
-                        <p>One challenge that I encountered when creating ads was advertising for all the different aspects of the business. Customers had the option to shop fresh or frozen food. They also had the option to pre-order or walk in. Alongside the convienant food options, they also offered event catering and even space to rent.</p>
-                        <h4 class="case-hero-subtitle">Solutions</h4>
-                    <hr>
-                        <p>To ensure that I was checking all the boxes and remaining consistant within the brand, I created a social media calender and templates. That way, each of the graphics were unified and planned.</p>
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/MamaMirsAd2.png" alt="Mama" width="100%">
-                </div>
-            </div>
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/MamaMirsAd3.png" alt="Mama" width="100%">
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/MamaMirsAd4.png" alt="Mama" width="100%">
-                </div>
-            </div>
-            <div class="row justify-content-around p-5" id="Point3">
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                    <h2 class="Title">Web Design</h2>
-                    <p>I had the opportunty to provide graphic design services to a local business called Mama Mir’s. The kitchen sold family-style meals, fresh or frozen. The business also offered catering and space to rent for events. </p>
-                    <p>Mama Mir's is very service based and 100% of the food is made by hand. The business has been providing for Napoleon, Ohio since the business owner sold meals from her home during Covid!</p>
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                    <img src="Images/Mama-Web1.png" alt="Mama" width="100%">
-                </div>
-            </div>
-            <div class="row justify-content-around p-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <h4 class="case-hero-subtitle">Constraints</h4>
-                    <hr>
-                        <p>One challenge that I encountered when creating ads was advertising for all the different aspects of the business. Customers had the option to shop fresh or frozen food. They also had the option to pre-order or walk in. Alongside the convienant food options, they also offered event catering and even space to rent.</p>
-                        <h4 class="case-hero-subtitle">Solutions</h4>
-                    <hr>
-                        <p>To ensure that I was checking all the boxes and remaining consistant within the brand, I created a social media calender and templates. That way, each of the graphics were unified and planned.</p>
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-4">
-                    <img src="Images/Mama-Web2.png" alt="Mama" width="100%">
-                </div>
-            </div>
-            
-            
-        </div>
-        
-   
-         <!--This is the FOOTER-->
-        <div container="fluid" style="background-color:#10223f">
-             <div class="row justify-content-center py-5">
-                <div class="col-10 align-content-center text-center text-white">
-                     <h2 class="Title"> Let’s work Together!</h2>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                    <div class="col-8 p-2">
-                            <a class="btn Contact" href="www.linkedin.com/in/clairedurhamdesign"><h4>LinkedIn</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
-                        </div>
-                         <div class="col-8 p-2">
-                            <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
-                      </div>
-                </div>
+<nav class="case-subnav" aria-label="Case study sections">
+<a href="#Overview">Overview</a>
+<a href="#Branding">Branding</a>
+<a href="#Social">Social Media</a>
+<a href="#Web">Web Design</a>
+<a href="Gallery.html">&larr; All case studies</a>
+</nav>
 
-                <div class="row p-3 justify-content-center">
-                    <div class="col text-center">
-                        <a class="navbar-brand text-light" href="index.html">
-                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"/></a>
-                    </div>
-                </div>
-                 
-        </div>
-        
-        <!-- Image3 Modal-->
-        <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="Resume" aria-hidden="true">
-  <div class="modal-dialog  modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-<img src="Images/Resume.png" width="100%">
-      </div>
-    </div>
-  </div>
+<main>
+
+<section class="section section--navy" id="Overview">
+<div class="section-inner split split--top">
+<div>
+<h2 class="section-heading">Overview</h2>
+<hr class="section-rule">
 </div>
-        
-        
-    </body>
-</html>
+<div class="prose">
+<p>I had the opportunity to provide graphic design services to a local business called Mama Mir’s. The kitchen sold family-style meals, fresh or frozen. There was a new weekly menu, and customers could pre-order with pickups scheduled throughout the week or come into the store to shop what was in stock. The business also offered event catering and space to rent for events.</p>
+<p>Mama Mir’s is very service based, and 100% of the food is made by hand. The business has been providing for Napoleon, Ohio since the owner sold meals from her home during Covid!</p>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="Branding">
+<div class="section-inner split split--top">
+<div class="prose">
+<h2 class="section-heading">Branding</h2>
+<hr class="section-rule">
+<h3 class="sub-heading">Constraints</h3>
+<hr class="section-rule">
+<p>One of the biggest challenges I faced when designing the logo was that it was important to the client that the logo was not centered around food.</p>
+<h3 class="sub-heading">Solutions</h3>
+<hr class="section-rule">
+<p>After much exploration, we landed on the focus of handmade food that is created with love for community and serving.</p>
+<p>Another obstacle was that the owner had a non-cohesive color palette prior to the rebrand that she wanted to stick with. The colors felt very personal to her because they were her kitchen wall colors in the home where she first began the company.</p>
+<p>However, these colors were extremely difficult to work with and were not accessible to all viewers. We were able to land on a color palette that is very similar but slightly muted, so that it could successfully live in the brand while still paying homage to the owner’s original kitchen colors.</p>
+</div>
+<div class="stack">
+<img src="Images/Mama_Mir_s_Logo.png" alt="Mama Mir’s Kitchen circular logo: a heart held by two hands above the script name, on a pale pink circle">
+<img src="Images/Mama-Logo.png" alt="Mama Mir’s horizontal logo with the script name beside a heart held in two hands">
+</div>
+</div>
+</section>
+
+<section class="section section--light">
+<div class="section-inner pair">
+<img src="Images/Mama-Image1.png" alt="Storefront sign mockup with the Mama Mir’s logo">
+<img src="Images/Mama-Image2.png" alt="Mama Mir’s brand board showing the primary and secondary fonts, the logo, and a patterned shirt">
+</div>
+</section>
+
+
+<section class="section" id="Social">
+<div class="section-inner">
+<div class="split split--top">
+<div class="prose">
+<h2 class="section-heading">Social Media</h2>
+<hr class="section-rule">
+<p>For Mama Mir’s, I brought the brand to life on social media by creating fun, eye-catching content and advertisements that made people crave more than just food. The ads made them want to be part of the community. From graphics to videos, I highlighted everything from the handmade meals to the catered dishes. My goal was to create a cohesive brand image and social media presence that shows how Mama Mir’s convenient meals can bring people together.</p>
+<p>I designed a variety of targeted social media ads for Mama Mir’s Kitchen, from promoting space rentals and back-to-school meal prep for busy families to showcasing catering for sports teams and special events.</p>
+<h3 class="sub-heading">Constraints</h3>
+<hr class="section-rule">
+<p>One challenge I encountered when creating ads was advertising all the different aspects of the business. Customers had the option to shop fresh or frozen food. They also had the option to pre-order or walk in. Alongside the convenient food options, they also offered event catering and even space to rent.</p>
+<h3 class="sub-heading">Solutions</h3>
+<hr class="section-rule">
+<p>To ensure that I was checking all the boxes and remaining consistent within the brand, I created a social media calendar and templates. That way, each of the graphics was unified and planned.</p>
+</div>
+<img class="device" src="Images/MamaMirs-Phone-Mockup.png" alt="Phone showing the Mama Mir’s Kitchen Instagram profile and a grid of branded posts">
+</div>
+
+<div class="gallery">
+<img src="Images/MamaMirsAd1.png" alt="“Secure the bag” ad for pre-ordering, with a branded paper bag">
+<img src="Images/MamaMirsAd2.png" alt="“With school right around the corner” ad about soccer practice and a hot meal on the table">
+<img src="Images/MamaMirsAd3.png" alt="“To do” list ad about the back-to-school scramble and freezers full of fresh food">
+<img src="Images/MamaMirsAd4.png" alt="“Best call you’ll make all season” ad for team meal catering">
+</div>
+</div>
+</section>
+
+
+<section class="section section--light" id="Web">
+<div class="section-inner">
+<div class="split">
+<div class="prose">
+<h2 class="section-heading">Web Design</h2>
+<hr class="section-rule">
+<p>Customers used to place orders by commenting on Facebook posts. I built an ecommerce website where they can browse the weekly menu and buy directly, and where they can also reach out about the rest of what Mama Mir’s offers: private orders and catering, renting the space, and joining the team.</p>
+</div>
+<img src="Images/Mama-Web1.png" alt="Mama Mir’s Kitchen website shown on a laptop">
+</div>
+
+<div class="pair pair--center" style="margin-top:clamp(2rem,5vw,3.5rem)">
+<img class="device" src="Images/MamaMirs-Tablet-Mockup.png" alt="Tablet showing the website’s private order, space rental, and employment form sections">
+<img class="device" src="Images/Mama-Web2.png" alt="Mama Mir’s Kitchen website on a phone, with an introduction from the owner">
+</div>
+</div>
+</section>
+
+</main>
+
+<div class="container-fluid" style="background-color:#10223f">
+<div class="row justify-content-center py-5">
+<div class="col-10 align-content-center text-center text-white"><h2 class="Title">Let&rsquo;s work Together!</h2></div>
+</div>
+<div class="row justify-content-center">
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a></div>
+</div>
+<div class="row p-3 justify-content-center">
+<div class="col text-center"><a class="navbar-brand text-light" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"></a></div>
+</div>
+</div>
+
+<div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body"><img src="Images/Resume.png" width="100%" alt="Claire Durham's resume"></div>
+</div>
+</div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
