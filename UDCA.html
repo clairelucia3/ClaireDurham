@@ -3,150 +3,190 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Portfolio</title>
-        <link rel="stylesheet" href="styles.css" />
-       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <meta name="description" content="Brand identity and website design for the Upper Dublin Chinese American Association, a Philadelphia-area non-profit. A case study by Claire Durham.">
+        <title>UDCA | Claire Durham</title>
+
+        <!-- Bootstrap first, then your own CSS so yours can override it -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
         <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
-        
+        <link rel="stylesheet" href="styles.css" />
+
         <style>
-            
-           /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
-.case-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(to top,
-            rgba(16, 34, 63, 0.92) 0%,
-            rgba(16, 34, 63, 0.65) 35%,
-            rgba(16, 34, 63, 0) 100%),
-        rgba(16, 34, 63, 0);
-}
 
-.case-hero-content {
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    max-width: 900px;
-}
+            html { scroll-behavior: smooth; }
+            section[id] { scroll-margin-top: 110px; }   /* keeps headings from hiding under the sticky navbar */
 
-.case-hero-title {
-    font-family: "commuters-sans", sans-serif;
-    font-size: clamp(2.25rem, 6vw, 5rem);
-    line-height: 1;
-    margin: 0;
-    text-wrap: balance;
-    
-}
+            /* ---------- Navbar logo: smaller on phones so the menu button never wraps ---------- */
+            .navbar-brand img {
+                width: 200px;
+                padding: 0.5rem;
+            }
+            @media (min-width: 768px) {
+                .navbar-brand img { width: 300px; }
+            }
 
-.case-hero-subtitle {
-    margin: 0.75rem 0 0;
-    font-size: clamp(1rem, 2vw, 1.35rem);
-}
 
-              .Contact{
-                color:white;
+            /* ---------- Hero ---------- */
+            .case-hero {
+                position: relative;
+                display: flex;
+                align-items: flex-end;
+                min-height: clamp(320px, 60vh, 640px);
+                background-image: var(--hero-image);
+                background-size: cover;
+                background-position: center;
+                color: #ffffff;
+                isolation: isolate;
+            }
+
+            /* Gradient overlay, darkest where the text sits */
+            .case-hero::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                background:
+                    linear-gradient(to top,
+                        rgba(16, 34, 63, 0.92) 0%,
+                        rgba(16, 34, 63, 0.65) 35%,
+                        rgba(16, 34, 63, 0) 100%),
+                    rgba(16, 34, 63, 0);
+            }
+
+            .case-hero-content {
+                padding: clamp(1.5rem, 5vw, 3.5rem);
+                max-width: 900px;
+            }
+
+            .case-hero-title {
+                font-family: "commuters-sans", sans-serif;
+                font-size: clamp(2.25rem, 6vw, 5rem);
+                line-height: 1;
+                margin: 0;
+                text-wrap: balance;
+            }
+
+            .case-hero-subtitle {
+                margin: 0.75rem 0 0;
+                font-size: clamp(1rem, 2vw, 1.35rem);
+            }
+
+
+            /* ---------- In-page link bar (replaces the slide-out sidebar) ---------- */
+            .case-subnav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem 2rem;
+                padding: 1rem;
+                background-color: #f1f2f1;
+                font-family: "commuters-sans", sans-serif;
+            }
+            .case-subnav a {
+                color: #10223f;
+                text-decoration: none;
+                font-size: 1.1rem;
+            }
+            .case-subnav a:hover { color: #334f9e; }
+
+
+            /* ---------- Layout system: same padding and widths in every section ---------- */
+            .section {
+                padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem);
+            }
+            .section--navy  { background-color: #10223f; color: #ffffff; }
+            .section--light { background-color: #f1f2f1; }
+            .section-inner  { max-width: 1200px; margin-inline: auto; }
+
+            /* Text beside image; stacks below 992px */
+            .split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: clamp(1.5rem, 4vw, 4rem);
+                align-items: center;
+            }
+            .split--top { align-items: start; }
+
+            /* Image groups */
+            .stack, .pair, .trio {
+                display: grid;
+                gap: clamp(1rem, 3vw, 2rem);
+            }
+            .pair { grid-template-columns: 1fr 1fr; }
+            .pair--center { align-items: center; }
+            .pair .span-2 { grid-column: 1 / -1; }
+            .trio { grid-template-columns: repeat(3, 1fr); align-items: start; }
+
+            .split img, .stack img, .pair img, .trio img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            @media (max-width: 991px) {
+                .split { grid-template-columns: 1fr; }
+            }
+            @media (max-width: 767px) {
+                .pair, .trio { grid-template-columns: 1fr; }
+            }
+
+            /* ---------- Type ---------- */
+            .prose { max-width: 65ch; }
+
+            .section-heading {
+                font-family: "commuters-sans", sans-serif;
+                font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+                line-height: 1.1;
+                margin: 0;
+            }
+            .sub-heading {
+                font-family: "commuters-sans", sans-serif;
+                font-size: 1.25rem;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                margin: 1.75rem 0 0;
+                color: inherit;   /* your global h3 rule would otherwise make these white */
+            }
+            .prose > .sub-heading:first-child { margin-top: 0; }
+
+            .section-rule {
+                width: 4rem;
+                margin: 0.75rem 0 1.25rem;
+                border: 0;
+                border-top: 3px solid #cfda60;
+                opacity: 1;
+            }
+
+
+            /* ---------- Footer buttons ---------- */
+            .Contact {
+                color: white;
                 width: 100%;
                 border-width: medium;
-                border-color:#cfda60;
+                border-color: #cfda60;
                 border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
+                background-color: #10223f;
+                font-family: "commuters-sans", sans-serif;
                 font-size: 1rem;
                 transition-property: inherit;
                 transition-duration: 0.5s;
             }
-            
-            .Contact:hover{
-                color:#10223f;
-                background-color:#cfda60;
+
+            .Contact:hover {
+                color: #10223f;
+                background-color: #cfda60;
                 transform: scale(1.05);
             }
 
-             
-            .sidebar {
-            font-family:"commuters-sans", sans-serif;
-              height: 100%;
-              width: 0;
-              position: fixed;
-              z-index: 1;
-              top: 0;
-              left: 0;
-            background-color:#334f9e;
-              overflow-x: hidden;
-              transition: 0.5s;
-              padding-top: 110px;
-            }
-
-            .sidebar a {
-              padding: 8px 8px 8px 32px;
-              text-decoration: none;
-              font-size: 25px;
-              color:white;
-              display: block;
-              transition: 0.3s;
-            }
-
-            .sidebar a:hover {
-              color:#cfda60;
-            }
-
-            .sidebar .closebtn {
-              position: absolute;
-              top: 100px;
-              right: 25px;
-              font-size: 36px;
-              margin-left: 50px;
-            }
-
-            .openbtn {
-              font-family:"commuters-sans", sans-serif;
-              font-size: 20px;
-              background-color:#79abdc;
-              padding: 10px 15px;
-              border: none;
-              position: fixed;
-            }
-
-            .openbtn:hover {
-              background-color:#cfda60;
-            }
-
-            .image-trio {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    padding: 1.5rem 1rem;
-}
-
-.image-trio img {
-    width: 100%;
-    object-fit: cover;
-
-}
-
-/* Stack on phones */
-@media (max-width: 767px) {
-    .image-trio {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Add more side padding on larger screens */
-@media (min-width: 768px) {
-    .image-trio {
-        padding: 2rem 3rem;
-    }
-}
-            
         </style>
     </head>
-    
+
     <body>
-        
+
         <nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
             <div class="container-fluid">
                 <a class="navbar-brand" href="index.html">
-                    <img class="img-fluid object-fit-cover p-3" src="Images/LogoV2White.png" alt="logo" width="300px">
+                    <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo">
                 </a>
                 <button
                     class="navbar-toggler"
@@ -170,7 +210,7 @@
                     <div class="offcanvas-body">
                         <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
                             <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="Gallery.html" ><h3>Case Studies</h3></a>
+                                <a class="nav-link" href="Gallery.html"><h3>Case Studies</h3></a>
                             </li>
                             <li class="nav-item m-3 align-content-center">
                                 <a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a>
@@ -178,222 +218,200 @@
                             <li class="nav-item m-3 align-content-center">
                                 <a class="nav-link" href="AboutMe.html"><h3>About</h3></a>
                             </li>
-                            
                         </ul>
                     </div>
                 </div>
             </div>
         </nav>
-        
-  <div id="mySidebar" class="sidebar">
-  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" style="color:white">X</a>
-  <a href="#Top">Branding</a>
-  <a href="#Point2">Web Design</a>
-  <a href="Gallery.html">Back</a>
 
 
-
-</div>
-
-
-<script>
-function openNav() {
-  document.getElementById("mySidebar").style.width = "250px";
-  document.getElementById("main").style.marginLeft = "250px";
-}
-
-function closeNav() {
-  document.getElementById("mySidebar").style.width = "0";
-  document.getElementById("main").style.marginLeft= "0";
-}
-</script>
-
-        
-        <div id="main">
-  <button class="openbtn" onclick="openNav()">☰</button> 
-
-
-<header class="case-hero" style="--hero-image: url(Images/UDCA-Banner.png)">
-    <div class="case-hero-content">
-        <h1 class="case-hero-title">Upper Dublin Chinese American Association</h1>
-        
-    </div>
-</header>
-            
-            <div class="row justify-content-center p-3 p-md-5" style="background-color: #10223f">
-                
-                <div class="col-12 text-white">
-                    <h4 class="case-hero-subtitle">Brand identity and website design for a Philly non-profit</h4>
-                    <hr>
-                     <p>UDCA is abbreviated for the Upper Dublin Chinese American Association. This was a non-profit based in Philadelphia area that focused on supporting Chinese American students and familes while also celebrating their culture and traditions.
-                     They needed a brand identity that resonated with older generations, often the ones who donated towards their cause, but also something modern enough that younger generations would be intrigued to join. It was important that the logo was proffessional and true to their culture.
-                     They also needed a website that clearly organized their many events and initiatives. </p>
-                </div>
-              
-                
+        <!-- HERO -->
+        <header class="case-hero" style="--hero-image: url('Images/UDCA-Banner.png')">
+            <div class="case-hero-content">
+                <h1 class="case-hero-title">Upper Dublin Chinese American Association</h1>
+                <p class="case-hero-subtitle">Brand identity and website design for a Philly non-profit</p>
             </div>
+        </header>
 
-            
-            <div class="row justify-content-around p-3 p-md-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                     <h4 class="case-hero-subtitle">Branding </h4>
-                    <hr> <p>For the Upper Dublin Chinese American Association, I developed a visual identity that honors cultural heritage while presenting a modern, cohesive presence for the organization. The problem that was present in the legacy logo was that it contained multiple fonts, more than 5 colors, and was not vectorized. So in result, they were rapidly losing support and trust.</p>
-                    <p>The redesign draws inspiration from traditional Chinese design elements, particularly the use of geometric shapes. The color palette incorporates classic Chinese reds and gold tones, representing good fortune and strength. These colors were intentionally chosen to reflect cultural pride while maintaining a bold, contemporary look.</p>
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/UDCA-Redesign.jpg" alt="UDCA" width="100%">
-                </div>
-            </div>
-
-            <div class="row justify-content-center p-3 p-md-5">
-                <div class="col-6">
-                <img src="Images/Gallery-UDCA.png" alt="..."  width="100%">
-              </div>
-              <div class="col-10">
-                <img src="Images/UDCA-Secondary.png" alt="..."  width="100%">
-              </div>
-             <div class="col-12">
-               <img src="Images/UDCA-Submark.png" alt="..."  width="100%">
-              </div>
-            </div>
-            <div class="row justify-content-center p-3 p-md-5">
-              <div class="col-12 col-lg-6">
-                <img src="Images/UDCA-Colors.jpg" alt="..."  width="100%">
-              </div>
-                 <div class="col-12 col-lg-6">
-               <img src="Images/UDCA-Nuetral.jpg" alt="..."  width="100%">
-              </div>
-            
-                 </div>
-            <div class="row justify-content-center p-3 p-md-5">
-              <div class="col-12 col-lg-6">
-               <img src="Images/UDCA-MoodBoard.jpg" alt="..."  width="100%">
-              </div>
-                
-                <div class="col-12 col-lg-6">
-                <img src="Images/UDCA-Typography.jpg" alt="..."  width="100%">
-              </div>
-                
-            </div>
+        <!-- In-page links -->
+        <nav class="case-subnav" aria-label="Case study sections">
+            <a href="#Overview">Overview</a>
+            <a href="#Branding">Branding</a>
+            <a href="#WebDesign">Web Design</a>
+            <a href="Gallery.html">&larr; All case studies</a>
+        </nav>
 
 
-            
-           
-            <div class="row justify-content-around  p-3 p-md-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                   <h4 class="case-hero-subtitle">Constraints </h4>
-                    <hr>
-                    <p>One of the biggest challenges I faced when designing this brand was the amount of words in the Logo. Because many were not familiar with the organization, it could not be abbreviated. Another thing I had to consider was that it was important to the organization that I include the Chinese Character, "华” or "Huá." This is an abbreviation for China and is commonly associated with Chinese culture and identity. </p>
-                    <h4 class="case-hero-subtitle">Solutions </h4>
-                    <hr>
-                    <p>With all of these elements to include, I wanted to ensure that the logo still was clean and was easily digestible. I resolved this by centering it around a circle. That way, it felt symmetrically balanced and the Chinese character was at the center of the logo. Below are some directions I explored. </p>
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/UDCA-Image3.JPG" alt="UDCA" width="100%">
-                </div>
-            </div>
-            
-            <div class="row justify-content-around p-3 p-md-5" id="Point2">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <h2 class="case-hero-subtitle">Web Design </h2>
-                    <hr>
-                    <p>I also built UDCA a website using HTML and CSS. Their existing site greatly lacked clarity and consistency so I focused on clear intuitive navigation and cohesive branding. The purpose of the site was to inform about viewers about the organization, events, scholarships, and invite people to donate.</p>
-                    <p>I looked at other surrounding cultural organization's websites for inspiration and understanding. Through that, I was able to come up with a navigation solution. I found that drop down menus were often frustrating and difficult to find. I also found that websites with individual pages for each
-                        event or inquiry made it difficult to bounce around from different information to the next. So instead, I looked at websites that had scroll-to bars alongside the traditional nav bar. </p>
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-7 col-xl-7">
-                    <img src="Images/UDCA-Web1.png" alt="UDCA" width="100%">
-                </div>
-            </div>
-            <div class="row justify-content-around px-3 px-md-5">
-                <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
-                    <h4 class="case-hero-subtitle">Constraints </h4>
-                    <hr>
-                    <p>One of the biggest challenges I faced when designing this was creating a website that the organization would be able to continually update without touching the code. The events page was meant to show the latest events as well as information for upcoming events. </p>
-                    <p>Another obstacle that I faced was ensuring that the site was mobile friendly and that all the information was understood and organized well.</p>
-                    <h4 class="case-hero-subtitle">Solutions </h4>
-                    <hr>
-                    <p>One solution that I came across for editing the web page was a plugin for Google Blogger. The code pulled RSS feed from Google Blogger and continually showed a set number of the most recent blogs posted. That way all the organization has to do is post a blog and the webpage will show and image, title, and link to the remaining blog. In this process, I created a Google Blogger account and started blog templates.</p>
-                    <p>To organize the content, I decided to have two navbars. One was the horozontal navbar on top and the other was the short list of items to the left. This second navbar has a scroll-to effect that takes viewers to sections of the page for that subheading.</p>
-                    <p>The organization was made possible by donations so it was very important that it was a strong call to action. I made a Donate button in the navbar and footer so that viewers constantly had the option to do so. On that note, it was largely important to the community who donated, that some of the text be in Chinese. So I created a button to be placed in the top corner of the pages so that viewrs could toggle back and forth between English and Chinese.</p>
-                
-                <div class="col-12">
-                    <img src="Images/UDCA-Web4.png" alt="UDCA" width="100%">
-                </div>
-            
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5 p-3 p-md-5">
-                    <img src="Images/UDCA-Web3.png" alt="UDCA" width="100%">
-                </div>
-            </div>
-             <div class="row justify-content-center">
-                <div class="col-sm-12 col-md-12 col-lg-12">
-                    <img src="Images/UDCA-Solution.jpg" alt="UDCA" width="100%">
-                </div>
-            </div>
+        <main>
 
-<div class="image-trio">
-    <img src="Images/UDCA-Persona.png" alt="Describe the first image">
-    <img src="Images/UDCA-Persona1.png" alt="Describe the second image">
-    <img src="Images/UDCA-Persona3.png" alt="Describe the third image">
-        </div>
-            
-
-             <div class="row justify-content-around  p-3 p-md-5">
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                   <h4 class="case-hero-subtitle">Prep work </h4>
-                    <hr>
-                    <p>Before beginning to code, there was a lot of work and thought that went into it. For example, I created 3 theoretical personas that would interact with the website and what they would find important.
-                    From there I could gather what was important with this new website. The website needed to have a cohesive visual identiy, informative and easy to engage with. After establishing the goals, I moved on to creating a sitemap and Figma wireframs as seen below.</p>
+            <!-- OVERVIEW -->
+            <section class="section section--navy" id="Overview">
+                <div class="section-inner split split--top">
+                    <div>
+                        <h2 class="section-heading">Overview</h2>
+                        <hr class="section-rule">
                     </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/UDCA-Prototype.jpg" alt="UDCA" width="100%">
+                    <div class="prose">
+                        <p>UDCA is short for the Upper Dublin Chinese American Association. This was a non-profit based in the Philadelphia area that focused on supporting Chinese American students and families while also celebrating their culture and traditions.</p>
+                        <p>They needed a brand identity that resonated with older generations, often the ones who donated towards their cause, but also something modern enough that younger generations would be intrigued to join. It was important that the logo was professional and true to their culture.</p>
+                        <p>They also needed a website that clearly organized their many events and initiatives.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
-                    <img src="Images/UDCA-SiteMap.png" alt="UDCA" width="100%">
+            </section>
+
+
+            <!-- BRANDING -->
+            <section class="section" id="Branding">
+                <div class="section-inner split">
+                    <div class="prose">
+                        <h2 class="section-heading">Branding</h2>
+                        <hr class="section-rule">
+                        <p>For the Upper Dublin Chinese American Association, I developed a visual identity that honors cultural heritage while presenting a modern, cohesive presence for the organization. The problem with the legacy logo was that it contained multiple fonts, more than 5 colors, and was not vectorized. As a result, they were rapidly losing support and trust.</p>
+                        <p>The redesign draws inspiration from traditional Chinese design elements, particularly the use of geometric shapes. The color palette incorporates classic Chinese reds and gold tones, representing good fortune and strength. These colors were intentionally chosen to reflect cultural pride while maintaining a bold, contemporary look.</p>
+                    </div>
+                    <img src="Images/UDCA-Redesign.jpg" alt="UDCA redesign title card with the new red Chinese character mark">
                 </div>
-            
-            
-        </div>
-        
-     
-           <!--This is the FOOTER-->
+            </section>
+
+            <!-- Logo suite -->
+            <section class="section pt-0">
+                <div class="section-inner pair pair--center">
+                    <img src="Images/Gallery-UDCA.png" alt="Primary UDCA circular badge logo in red and gold">
+                    <img src="Images/UDCA-Submark.png" alt="UDCA circular submark and an Instagram profile mockup">
+                    <img class="span-2" src="Images/UDCA-Secondary.png" alt="UDCA secondary logo with the Chinese character beside the full organization name">
+                </div>
+            </section>
+
+            <!-- Colors, neutrals, mood board, typography -->
+            <section class="section pt-0">
+                <div class="section-inner stack">
+                    <div class="pair">
+                        <img src="Images/UDCA-Colors.jpg" alt="UDCA primary and secondary color palette with HEX, RGB, and CMYK values">
+                        <img src="Images/UDCA-Nuetral.jpg" alt="UDCA single-color neutral logo shown on a sweatshirt and swatches">
+                    </div>
+                    <div class="pair">
+                        <img src="Images/UDCA-MoodBoard.jpg" alt="UDCA mood board with Chinese patterns, a street scene, and the brand palette">
+                        <img src="Images/UDCA-Typography.jpg" alt="UDCA typography system with heading and body font sizes">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Constraints and solutions: branding -->
+            <section class="section">
+                <div class="section-inner split">
+                    <div class="prose">
+                        <h3 class="sub-heading">Constraints</h3>
+                        <hr class="section-rule">
+                        <p>One of the biggest challenges I faced when designing this brand was the amount of words in the logo. Because many were not familiar with the organization, it could not be abbreviated. Another thing I had to consider was that it was important to the organization that I include the Chinese character, “华” or “Huá.” This is an abbreviation for China and is commonly associated with Chinese culture and identity.</p>
+                        <h3 class="sub-heading">Solutions</h3>
+                        <hr class="section-rule">
+                        <p>With all of these elements to include, I wanted to ensure that the logo still was clean and easily digestible. I resolved this by centering it around a circle. That way, it felt symmetrically balanced and the Chinese character was at the center of the logo. Shown here are some of the directions I explored.</p>
+                    </div>
+                    <img src="Images/UDCA-Image3.JPG" alt="Four UDCA logo directions: a full circular badge, a UD monogram, a UDCA letter lockup, and the Chinese character alone">
+                </div>
+            </section>
+
+
+            <!-- WEB DESIGN -->
+            <section class="section section--light" id="WebDesign">
+                <div class="section-inner split">
+                    <div class="prose">
+                        <h2 class="section-heading">Web Design</h2>
+                        <hr class="section-rule">
+                        <p>I also built UDCA a website using HTML and CSS. Their existing site greatly lacked clarity and consistency, so I focused on clear, intuitive navigation and cohesive branding. The purpose of the site was to inform viewers about the organization, events, and scholarships, and to invite people to donate.</p>
+                        <p>I looked at other nearby cultural organizations’ websites for inspiration and understanding. Through that, I was able to come up with a navigation solution. I found that drop-down menus were often frustrating and difficult to find. I also found that websites with individual pages for each event or inquiry made it difficult to bounce from one piece of information to the next. So instead, I looked at websites that had scroll-to bars alongside the traditional nav bar.</p>
+                    </div>
+                    <img src="Images/UDCA-Web1.png" alt="UDCA website homepage">
+                </div>
+            </section>
+
+            <!-- Constraints and solutions: web -->
+            <section class="section section--light pt-0">
+                <div class="section-inner split split--top">
+                    <div class="prose">
+                        <h3 class="sub-heading">Constraints</h3>
+                        <hr class="section-rule">
+                        <p>One of the biggest challenges I faced when designing this was creating a website that the organization would be able to continually update without touching the code. The events page was meant to show the latest events as well as information for upcoming events.</p>
+                        <p>Another obstacle was ensuring that the site was mobile friendly and that all the information was understood and organized well.</p>
+                        <h3 class="sub-heading">Solutions</h3>
+                        <hr class="section-rule">
+                        <p>One solution that I came across for editing the web page was a plugin for Google Blogger. The code pulled an RSS feed from Google Blogger and continually showed a set number of the most recent blog posts. That way, all the organization has to do is post a blog and the webpage will show an image, title, and link to the remaining post. In this process, I created a Google Blogger account and started blog templates.</p>
+                        <p>To organize the content, I decided to have two navbars. One was the horizontal navbar on top and the other was a short list of items on the left. This second navbar has a scroll-to effect that takes viewers to sections of the page for that subheading.</p>
+                        <p>The organization was made possible by donations, so it was very important that the site had a strong call to action. I added a Donate button in the navbar and footer so that viewers constantly had the option to give. On that note, it was also important to the community that some of the text be in Chinese, so I created a button in the top corner of the pages that lets viewers toggle between English and Chinese.</p>
+                    </div>
+                    <div class="stack">
+                        <img src="Images/UDCA-Web3.png" alt="UDCA website shown on a phone">
+                        <img src="Images/UDCA-Web4.png" alt="UDCA website events section with the latest posts">
+                    </div>
+                </div>
+            </section>
+
+            <img class="d-block w-100" src="Images/UDCA-Solution.jpg" alt="Overview of the UDCA site solutions: dual navigation, a donate button, a language toggle, and a blog-powered events feed">
+
+
+            <!-- PREP WORK -->
+            <section class="section">
+                <div class="section-inner split">
+                    <div class="prose">
+                        <h3 class="sub-heading">Prep work</h3>
+                        <hr class="section-rule">
+                        <p>Before beginning to code, there was a lot of work and thought that went into it. For example, I created 3 theoretical personas that would interact with the website and considered what each would find important.</p>
+                        <p>From there, I could gather what mattered most for the new website. It needed a cohesive visual identity and to be informative and easy to engage with. After establishing the goals, I moved on to creating a sitemap and Figma wireframes, shown below.</p>
+                    </div>
+                    <img src="Images/UDCA-Prototype.jpg" alt="UDCA Figma wireframes">
+                </div>
+            </section>
+
+            <section class="section pt-0">
+                <div class="section-inner trio">
+                    <img src="Images/UDCA-Persona.png" alt="First UDCA user persona">
+                    <img src="Images/UDCA-Persona1.png" alt="Second UDCA user persona">
+                    <img src="Images/UDCA-Persona3.png" alt="Third UDCA user persona">
+                </div>
+            </section>
+
+            <section class="section section--light">
+                <div class="section-inner">
+                    <img class="d-block w-100" src="Images/UDCA-SiteMap.png" alt="UDCA website sitemap">
+                </div>
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
         <div class="container-fluid" style="background-color:#10223f">
-             <div class="row justify-content-center py-5">
+            <div class="row justify-content-center py-5">
                 <div class="col-10 align-content-center text-center text-white">
-                     <h2 class="Title"> Let's work Together!</h2>
+                    <h2 class="Title">Let&rsquo;s work Together!</h2>
                 </div>
             </div>
             <div class="row justify-content-center">
-                    <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.linkedin.com/in/clairedurhamdesign"><h4>LinkedIn</h4></a>
-                        </div>
-                         <div class="col-8 p-2">
+                <div class="col-8 p-2">
+                    <a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a>
+                </div>
+                <div class="col-8 p-2">
                     <a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
                 </div>
-                         <div class="col-8 p-2">
-                            <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
-                      </div>
+                <div class="col-8 p-2">
+                    <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
                 </div>
+                <div class="col-8 p-2">
+                    <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
+                </div>
+            </div>
 
-                <div class="row p-3 justify-content-center">
-                    <div class="col text-center">
-                        <a class="navbar-brand text-light" href="index.html">
-                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"/></a>
-                    </div>
+            <div class="row p-3 justify-content-center">
+                <div class="col text-center">
+                    <a class="navbar-brand text-light" href="index.html">
+                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px">
+                    </a>
                 </div>
-                 
+            </div>
         </div>
-        </div>
-   
-     
-        
-        
-  <!-- Resume Modal -->
+
+
+        <!-- Resume Modal -->
         <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
