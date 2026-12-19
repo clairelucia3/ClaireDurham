@@ -110,6 +110,35 @@
             .openbtn:hover {
               background-color:#cfda60;
             }
+
+            .image-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+}
+
+.image-trio img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+
+/* Stack on phones */
+@media (max-width: 767px) {
+    .image-trio {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Add more side padding on larger screens */
+@media (min-width: 768px) {
+    .image-trio {
+        padding: 2rem 3rem;
+    }
+}
             
         </style>
     </head>
@@ -214,18 +243,40 @@ function closeNav() {
                     <p>The redesign draws inspiration from traditional Chinese design elements, particularly the use of geometric shapes. The color palette incorporates classic Chinese reds and gold tones, representing good fortune and strength. These colors were intentionally chosen to reflect cultural pride while maintaining a bold, contemporary look.</p>
                 </div>
                 <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                    <img src="Images/Gallery-UDCA.png" alt="UDCA" width="100%">
+                    <img src="Images/UDCA-Redesign.jpg" alt="UDCA" width="100%">
                 </div>
             </div>
 
             <div class="row justify-content-center p-3 p-md-5">
-              <div class="col-12">
+                <div class="col-10">
+                <img src="Images/Gallery-UDCA.png" alt="..."  width="100%">
+              </div>
+              <div class="col-10">
                 <img src="Images/UDCA-Secondary.png" alt="..."  width="100%">
               </div>
              <div class="col-12">
                <img src="Images/UDCA-Submark.png" alt="..."  width="100%">
               </div>
             </div>
+            <div class="row justify-content-center p-3 p-md-5">
+              <div class="col-12 col-lg-6">
+                <img src="Images/UDCA-Colors.jpg" alt="..."  width="100%">
+              </div>
+                <div class="col-12 col-lg-6">
+               <img src="Images/UDCA-MoodBoard.jpg" alt="..."  width="100%">
+              </div>
+                 </div>
+            <div class="row justify-content-center p-3 p-md-5">
+             <div class="col-12 col-lg-6">
+               <img src="Images/UDCA-Nuetral.jpg" alt="..."  width="100%">
+              </div>
+                
+                <div class="col-12 col-lg-6">
+                <img src="Images/UDCA-Typography.jpg" alt="..."  width="100%">
+              </div>
+                
+            </div>
+
 
             
            
@@ -247,7 +298,7 @@ function closeNav() {
                 <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
                     <h4 class="case-hero-subtitle">Web Design </h4>
                     <hr>
-                    <p>I also built UDCA a website using HTML and CSS. Their existing site greatly lacked clarity so I focused on clear intuitive navigation and consistent branding. The purpose of the site was to inform about viewers about the organization, events, scholarships, and invite people to donate.</p>
+                    <p>I also built UDCA a website using HTML and CSS. Their existing site greatly lacked clarity and consistency so I focused on clear intuitive navigation and cohesive branding. The purpose of the site was to inform about viewers about the organization, events, scholarships, and invite people to donate.</p>
                     <p>I looked at other surrounding cultural organization's websites for inspiration and understanding. Through that, I was able to come up with a navigation solution. I found that drop down menus were often frustrating and difficult to find. I also found that websites with individual pages for each
                         event or inquiry made it difficult to bounce around from different information to the next. So instead, I looked at websites that had scroll-to bars alongside the traditional nav bar. </p>
                 </div>
@@ -255,7 +306,7 @@ function closeNav() {
                     <img src="Images/UDCA-Web1.png" alt="UDCA" width="100%">
                 </div>
             </div>
-            <div class="row justify-content-around p-3 p-md-5">
+            <div class="row justify-content-around py-3 py-md-5">
                 <div class="col-sm-12 col-md-12 col-lg-10 col-xl-5">
                     <h4 class="case-hero-subtitle">Constraints </h4>
                     <hr>
@@ -276,11 +327,38 @@ function closeNav() {
                     <img src="Images/UDCA-Web3.png" alt="UDCA" width="100%">
                 </div>
             </div>
-            <div class="row justify-content-center">
-                <div class="col-sm-12 col-md-10 col-lg-10">
-                    <img src="Images/UDCA-Web4.png" alt="UDCA" width="100%">
+             <div class="row justify-content-center">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <img src="Images/UDCA-Solution.jpg" alt="UDCA" width="100%">
                 </div>
             </div>
+
+<div class="image-trio">
+    <img src="Images/UDCA-Persona.png" alt="Describe the first image">
+    <img src="Images/UDCA-Persona1.png" alt="Describe the second image">
+    <img src="Images/UDCA-Persona3.png" alt="Describe the third image">
+        </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-sm-12 col-md-10 col-lg-10">
+                    <img src="Images/UDCA-Solution.jpg" alt="UDCA" width="100%">
+                </div>
+            </div>
+
+             <div class="row justify-content-around  p-3 p-md-5">
+                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
+                   <h4 class="case-hero-subtitle">Prep work </h4>
+                    <hr>
+                    <p>Before beginning to code, there was a lot of work and thought that went into it. For example, I created 3 theoretical personas that would interact with the website and what they would find important.
+                    From there I could gather what was important with this new website. The website needed to have a cohesive visual identiy, informative and easy to engage with. After establishing the goals, I moved on to creating a sitemap and Figma wireframs as seen below.</p>
+                    </div>
+                <div class="col-sm-12 col-md-12 col-lg-5 col-xl-5">
+                    <img src="Images/Images/UDCA-Prototype.jpg" alt="UDCA" width="100%">
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
+                    <img src="Images/Images/UDCA-SiteMap.png" alt="UDCA" width="100%">
+                </div>
             
             
         </div>
