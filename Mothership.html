@@ -1,399 +1,222 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Portfolio</title>
-        <link rel="stylesheet" href="styles.css" />
-       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
-        
-        <style>
-        
-           
-             .Contact{
-                color:white;
-                width: 100%;
-                border-width: medium;
-                border-color:#cfda60;
-                border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
-                font-size: 1rem;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .Contact:hover{
-                color:#10223f;
-                background-color:#cfda60;
-                transform: scale(1.05);
-            }
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Brand identity for Mothership Materials, a company that turns agricultural and food waste into bio-based raw materials. A case study by Claire Durham.">
+<title>Mothership Materials | Claire Durham</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
+<link rel="stylesheet" href="styles.css" />
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:110px}
+.navbar-brand img{width:200px;padding:.5rem}
+@media(min-width:768px){.navbar-brand img{width:300px}}
 
-            .sidebar a {
-              padding: 8px 8px 8px 32px;
-              text-decoration: none;
-              font-size: 25px;
-              color:white;
-              display: block;
-              transition: 0.3s;
-            }
+.case-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(320px,60vh,640px);background:var(--hero-image) center/cover;color:#fff;isolation:isolate}
+.case-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(16,34,63,.92) 0%,rgba(16,34,63,.65) 35%,rgba(16,34,63,0) 100%)}
+.case-hero-content{padding:clamp(1.5rem,5vw,3.5rem);max-width:900px}
+.case-hero-title{font-family:"commuters-sans",sans-serif;font-size:clamp(2.25rem,6vw,5rem);line-height:1;margin:0;text-wrap:balance}
+.case-hero-subtitle{margin:.75rem 0 0;font-size:clamp(1rem,2vw,1.35rem)}
 
-            .sidebar a:hover {
-              color:#cfda60;
-            }
+.case-subnav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;padding:1rem;background:#f1f2f1;font-family:"commuters-sans",sans-serif}
+.case-subnav a{color:#10223f;text-decoration:none;font-size:1.1rem}
+.case-subnav a:hover{color:#334f9e}
 
-            .sidebar .closebtn {
-              position: absolute;
-              top: 100px;
-              right: 25px;
-              font-size: 36px;
-              margin-left: 50px;
-            }
+.section{padding:clamp(2rem,6vw,5rem) clamp(1rem,5vw,4rem)}
+.section--navy{background:#10223f;color:#fff}
+.section--light{background:#f1f2f1}
+.section-inner{max-width:1200px;margin-inline:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.split--top{align-items:start}
+.stack,.pair{display:grid;gap:clamp(1rem,3vw,2rem);align-items:start}
+.pair{grid-template-columns:1fr 1fr}
+.pair>:last-child:nth-child(odd){grid-column:1/-1}
+.split img,.stack img,.pair img{display:block;width:100%;height:auto}
+.heading-block{margin-bottom:2rem}
+@media(max-width:991px){.split{grid-template-columns:1fr}}
+@media(max-width:767px){.pair{grid-template-columns:1fr}}
 
-            .openbtn {
-              z-index: 9999;
-              font-family:"commuters-sans", sans-serif;
-              font-size: 20px;
-              background-color:#79abdc;
-              padding: 10px 15px;
-              border: none;
-              position: fixed;
-            }
+.prose{max-width:65ch}
+.section-heading{font-family:"commuters-sans",sans-serif;font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;margin:0}
+.sub-heading{font-family:"commuters-sans",sans-serif;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;margin:0;color:inherit}
+.section-rule{width:4rem;margin:.75rem 0 1.25rem;border:0;border-top:3px solid #cfda60;opacity:1}
 
-            .openbtn:hover {
-              background-color:#cfda60;
-            }
+.Contact{color:#fff;width:100%;border-width:medium;border-color:#cfda60;border-radius:20px;background:#10223f;font-family:"commuters-sans",sans-serif;font-size:1rem;transition-property:inherit;transition-duration:.5s}
+.Contact:hover{color:#10223f;background:#cfda60;transform:scale(1.05)}
+</style>
+</head>
+<body>
 
-            /* The overlay: a flat tint over the whole image plus a gradient that is darkest where the text is */
-.case-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(to top,
-            rgba(16, 34, 63, 0.92) 0%,
-            rgba(16, 34, 63, 0.65) 35%,
-            rgba(16, 34, 63, 0) 100%),
-        rgba(16, 34, 63, 0);
-}
-
-.case-hero-content {
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    max-width: 900px;
-}
-
-.case-hero-title {
-    font-family: "commuters-sans", sans-serif;
-    font-size: clamp(2.25rem, 6vw, 5rem);
-    line-height: 1;
-    margin: 0;
-    text-wrap: balance;
-    
-}
-
-.case-hero-subtitle {
-    margin: 0.75rem 0 0;
-    font-size: clamp(1rem, 2vw, 1.35rem);
-}
-
-            
-.masonry { display: flex; gap: 1rem; }
-.masonry-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 1rem; }
-.masonry-col img { width: 100%; height: auto; display: block; }
-        
-        </style>
-    </head>
-    
-    <body>
-        
-        <nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">
-                    <img class="img-fluid object-fit-cover p-3" src="Images/LogoV2White.png" alt="logo" width="300px">
-                </a>
-                <button
-                    class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasNavbar"
-                    aria-controls="offcanvasNavbar"
-                    aria-expanded="false"
-                    aria-label="Toggle Navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div
-                    class="offcanvas offcanvas-end"
-                    tabindex="-1"
-                    id="offcanvasNavbar"
-                    aria-labelledby="offcanvasNavbarLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="Gallery.html" ><h3>Case Studies</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AboutMe.html"><h3>About</h3></a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        
- <div id="mySidebar" class="sidebar">
-  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" style="color:white">X</a>
-  <a href="#Top">Logo</a>
-  <a href="#Point1">Vector Concepts</a>
-  <a href="#Point2">Earlier Sketches</a>
-  <a href="#Point3">Closer Look</a>
-  <a href="Gallery.html">Back</a>
-
-
-
+<nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
 </div>
+<div class="offcanvas-body">
+<ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="Gallery.html"><h3>Case Studies</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AboutMe.html"><h3>About</h3></a></li>
+</ul>
+</div>
+</div>
+</div>
+</nav>
 
-
-<script>
-function openNav() {
-  document.getElementById("mySidebar").style.width = "250px";
-  document.getElementById("main").style.marginLeft = "250px";
-}
-
-function closeNav() {
-  document.getElementById("mySidebar").style.width = "0";
-  document.getElementById("main").style.marginLeft= "0";
-}
-</script>
-
-        
-        <div id="main">
-
-             <button class="openbtn" onclick="openNav()">☰</button>  
-
-
-            <header class="case-hero" style="--hero-image: url(Images/Banner-Mothership.png)">
-    <div class="case-hero-content">
-        <h1 class="case-hero-title">Mothership Materials</h1>
-        
-    </div>
+<header class="case-hero" style="--hero-image:url('Images/Banner-Mothership.png')">
+<div class="case-hero-content">
+<h1 class="case-hero-title">Mothership Materials</h1>
+<p class="case-hero-subtitle">Brand identity for a company turning agricultural waste into raw materials</p>
+</div>
 </header>
-            
-            <div class="row justify-content-center p-3 p-md-5" style="background-color: #10223f">
-                
-                <div class="col-12 text-white">
-                    <h4 class="case-hero-subtitle">Brand identity</h4>
-                    <hr>
-                     <p>Mothership Materials is a unique company that converts agricultural and food processing waste into affordable bio-based raw materials using a physical molecular sorting process.
-                    It's a company defined by heavy industrial infrastructure in service of something regenerative and earth-facing. The identity needed to hold both the solidity of steel containers and the fluid, transformative process happening inside.</p>
-                    <p>This mark uses circular lines to reference the cycle of material as it's gathered and transformed. The flow mimics the movement that occurs as waste is processed through the pipes. It's a more organic take on the "M," built less on structure and more on process. Rather than chasing a trend, it appears valuable and established. Look closely and the mark holds two "M"s: one traced directly in the white lines themselves, and a second hidden just beneath it in the negative space.</p>
-                </div>  
-            </div>
 
+<nav class="case-subnav" aria-label="Case study sections">
+<a href="#Overview">Overview</a>
+<a href="#Concepts">Vector Concepts</a>
+<a href="#Sketches">Earlier Sketches</a>
+<a href="#Closer">Closer Look</a>
+<a href="Gallery.html">&larr; All case studies</a>
+</nav>
 
-            <div class="px-3 px-md-5 py-4" id="Logo">
-  <div class="masonry">
-    <div class="masonry-col">
-      <img src="Images/MothershipCrew.jpeg" alt="...">
-      <img src="Images/Mothership-Image2.png" alt="...">
-      <img src="Images/Mothership-Container.png" alt="...">
-    
-    </div>
-    <div class="masonry-col">
-      <img src="Images/Mothership-Image1.png" alt="...">
-      <img src="Images/MotherShip-Image11.png" alt="...">
-      <img src="Images/MotherShip-Image14.png" alt="...">
-      
-    </div>
-  </div>
+<main>
+
+<section class="section section--navy" id="Overview">
+<div class="section-inner split split--top">
+<div>
+<h2 class="section-heading">Brand Identity</h2>
+<hr class="section-rule">
 </div>
-           
-            <div class="row justify-content-around p-5">
-                <h2>Explored Vector Concepts</h2>
-                    <hr class="line">
-                <img src="Images/Mothership-Image4.png" alt="LiveWire" width="100%">  
-           </div>
-            
-            <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
-                        <h2>Concept 2</h2>
-                    <hr class="line">
-                        <p>This option resembles the pipes within the shipping container.  Rather than one continuous line, it's separated into three, a nod to the the way waste itself is sorted into different categories as part of the process. There are also multiple circles that appear in the mark, a fundamental shape of the technology. Both "M"s are easily legible with the first being made with the three strokes above and the second below in the negative space. It is simple, yet clever, and built for a company that isn't dressing up its process, but standing behind it plainly and confidently.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 align-content-center">
-                        <div id="carousel1" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                          <img src="Images/Mothership-Image5.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/Mothership-Image6.png" class="d-block w-100" alt="...">
-                                        </div>
-                                           <div class="carousel-item">
-                                          <img src="Images/MotherShip-Image10.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/MotherShip-Image12.png" class="d-block w-100" alt="...">
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                        </div>
-                    </div>
-                </div>
-            
-            
-               <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
-                        <h2>Concept 3</h2>
-                    <hr class="line">
-                        <p>This option strips the "M" down to its most basic form. It is built with a series of clean, angular strokes that echoes the pipes at the core of the process. There's nothing frilly or decorative about it; every line serves a purpose, and that restraint is exactly what gives the mark its strength. It reads as simple and timeless rather than trend-driven, the kind of mark that could have existed decades ago and will still hold up decades from now. That straightforward, unembellished quality translates directly into trust.</p>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 align-content-center">
-                        <div id="carousel2" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                          <img src="Images/MotherShip-Image-7.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/MotherShip-Image-8.png" class="d-block w-100" alt="...">
-                                        </div>
-                                            <div class="carousel-item">
-                                          <img src="Images/MotherShip-Image9.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/MotherShip-Image13.png" class="d-block w-100" alt="...">
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel2" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel2" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                        </div>
-                    </div>
-               </div>
+<div class="prose">
+<p>Mothership Materials is a unique company that converts agricultural and food processing waste into affordable bio-based raw materials using a physical molecular sorting process. It’s a company defined by heavy industrial infrastructure in service of something regenerative and earth-facing. The identity needed to hold both the solidity of steel containers and the fluid, transformative process happening inside.</p>
+<p>This mark uses circular lines to reference the cycle of material as it’s gathered and transformed. The flow mimics the movement that occurs as waste is processed through the pipes. It’s a more organic take on the “M,” built less on structure and more on process. Rather than chasing a trend, it appears valuable and established. Look closely and the mark holds two “M”s: one traced directly in the white lines themselves, and a second hidden just beneath it in the negative space.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-inner pair">
+<div class="stack">
+<img src="Images/MothershipCrew.jpeg" alt="The Mothership Materials crew standing in front of a shipping container">
+<img src="Images/Mothership-Image2.png" alt="Mothership Materials logo with wordmark">
+<img src="Images/Mothership-Container.png" alt="Shipping container hanging from a crane with the Mothership logo">
+</div>
+<div class="stack">
+<img src="Images/Mothership-Image1.png" alt="Mothership Materials logo in white on black">
+<img src="Images/MotherShip-Image11.png" alt="Shipping container with the Mothership mark">
+<img src="Images/MotherShip-Image14.png" alt="Mothership logo embroidered on a black polo">
+</div>
+</div>
+</section>
 
 
-             <div class="row justify-content-around p-5">
-                    <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4" id="Point2">
-                        <h2>Earlier Sketches</h2>
-                    <hr class="line">
-                        </div>
-                    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 align-content-center">
-                        <div id="carousel5" class="carousel slide" data-bs-ride="carousel">
-                                      <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                          <img src="Images/MothershipSketch-31.png" class="d-block w-100" alt="...">
-                                        </div>
-                                        <div class="carousel-item">
-                                          <img src="Images/MothershipSketch-32.png" class="d-block w-100" alt="...">
-                                        </div>
-                                           <div class="carousel-item">
-                                          <img src="Images/MothershipSketch-33.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/MothershipSketch-34.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/MothershipSketch-35.png" class="d-block w-100" alt="...">
-                                        </div>
-                                          <div class="carousel-item">
-                                          <img src="Images/MothershipSketch-36.png" class="d-block w-100" alt="...">
-                                        </div>
-                                      </div>
-                                      <button class="carousel-control-prev" type="button" data-bs-target="#carousel5" data-bs-slide="prev">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Previous</span>
-                                      </button>
-                                      <button class="carousel-control-next" type="button" data-bs-target="#carousel5" data-bs-slide="next">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Next</span>
-                                      </button>
-                        </div>
-                    </div>
-                </div>
+<section class="section section--light" id="Concepts">
+<div class="section-inner">
+<div class="heading-block">
+<h2 class="section-heading">Explored Vector Concepts</h2>
+<hr class="section-rule">
+</div>
+<img class="d-block w-100" src="Images/Mothership-Image4.png" alt="Three logo concepts shown in black on white and white on black, each in horizontal and stacked versions">
+</div>
+</section>
 
-         <div class="row justify-content-around p-5" id="Point3">
-                <h2>A closer look</h2>
-                    <hr class="line">
-                
-                    <div class="col-sm-12 col-md-12 col-lg-7 col-xl-7 align-content-center">
-                         <img src="Images/Mothership-Image-56.png" class="d-block w-100" alt="...">
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-7 col-xl-7 align-content-center">
-                         <img src="Images/Mothership-Image-57.png" class="d-block w-100" alt="...">
-                    </div>
-                        
-            </div>
-        </div>
- 
-            
-       <!--This is the FOOTER-->
-        <div class="container-fluid" style="background-color:#10223f">
-             <div class="row justify-content-center py-5">
-                <div class="col-10 align-content-center text-center text-white">
-                     <h2 class="Title"> Let's work Together!</h2>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                    <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.linkedin.com/in/clairedurhamdesign"><h4>LinkedIn</h4></a>
-                        </div>
-                         <div class="col-8 p-2">
-                    <a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
-                </div>
-                         <div class="col-8 p-2">
-                            <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
-                      </div>
-                </div>
+<section class="section">
+<div class="section-inner split">
+<div class="prose">
+<h3 class="sub-heading">Concept 2</h3>
+<hr class="section-rule">
+<p>This option resembles the pipes within the shipping container. Rather than one continuous line, it’s separated into three, a nod to the way waste itself is sorted into different categories as part of the process. There are also multiple circles that appear in the mark, a fundamental shape of the technology. Both “M”s are easily legible, with the first made with the three strokes above and the second below in the negative space. It is simple, yet clever, and built for a company that isn’t dressing up its process, but standing behind it plainly and confidently.</p>
+</div>
+<div class="pair">
+<img src="Images/Mothership-Image5.png" alt="Concept 2 logo on a shipping container">
+<img src="Images/Mothership-Image6.png" alt="Concept 2 logo, alternate view">
+<img src="Images/MotherShip-Image10.png" alt="Concept 2 logo application">
+<img src="Images/MotherShip-Image12.png" alt="Concept 2 logo application, alternate view">
+</div>
+</div>
+</section>
 
-                <div class="row p-3 justify-content-center">
-                    <div class="col text-center">
-                        <a class="navbar-brand text-light" href="index.html">
-                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"/></a>
-                    </div>
-                </div>
-                 
-        </div>
-        
-        
-      <!-- Resume Modal -->
-        <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <img src="Images/Resume.png" width="100%" alt="Claire Durham's resume">
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="section section--light">
+<div class="section-inner split">
+<div class="prose">
+<h3 class="sub-heading">Concept 3</h3>
+<hr class="section-rule">
+<p>This option strips the “M” down to its most basic form. It is built with a series of clean, angular strokes that echo the pipes at the core of the process. There’s nothing frilly or decorative about it; every line serves a purpose, and that restraint is exactly what gives the mark its strength. It reads as simple and timeless rather than trend-driven, the kind of mark that could have existed decades ago and will still hold up decades from now. That straightforward, unembellished quality translates directly into trust.</p>
+</div>
+<div class="pair">
+<img src="Images/MotherShip-Image-7.png" alt="Concept 3 angular M logo on a shipping container">
+<img src="Images/MotherShip-Image-8.png" alt="Concept 3 logo, alternate view">
+<img src="Images/MotherShip-Image9.png" alt="Concept 3 logo application">
+<img src="Images/MotherShip-Image13.png" alt="Concept 3 logo application, alternate view">
+</div>
+</div>
+</section>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-    </body>
+
+<section class="section" id="Sketches">
+<div class="section-inner">
+<div class="heading-block">
+<h2 class="section-heading">Earlier Sketches</h2>
+<hr class="section-rule">
+</div>
+<div class="pair">
+<img src="Images/MothershipSketch-31.png" alt="Sketchbook page of early Mothership logo ideas, 1">
+<img src="Images/MothershipSketch-32.png" alt="Sketchbook page of early Mothership logo ideas, 2">
+<img src="Images/MothershipSketch-33.png" alt="Sketchbook page of early Mothership logo ideas, 3">
+<img src="Images/MothershipSketch-34.png" alt="Sketchbook page of early Mothership logo ideas, 4">
+<img src="Images/MothershipSketch-35.png" alt="Sketchbook page of early Mothership logo ideas, 5">
+<img src="Images/MothershipSketch-36.png" alt="Sketchbook page of early Mothership logo ideas, 6">
+</div>
+</div>
+</section>
+
+<section class="section section--light" id="Closer">
+<div class="section-inner">
+<div class="heading-block">
+<h2 class="section-heading">A Closer Look</h2>
+<hr class="section-rule">
+</div>
+<div class="pair">
+<img src="Images/Mothership-Image-56.png" alt="Horizontal Mothership logo with construction guides showing the two M shapes">
+<img src="Images/Mothership-Image-57.png" alt="Stacked Mothership logo with construction guides and spacing">
+</div>
+</div>
+</section>
+
+</main>
+
+<div class="container-fluid" style="background-color:#10223f">
+<div class="row justify-content-center py-5">
+<div class="col-10 align-content-center text-center text-white"><h2 class="Title">Let&rsquo;s work Together!</h2></div>
+</div>
+<div class="row justify-content-center">
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a></div>
+</div>
+<div class="row p-3 justify-content-center">
+<div class="col text-center"><a class="navbar-brand text-light" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"></a></div>
+</div>
+</div>
+
+<div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body"><img src="Images/Resume.png" width="100%" alt="Claire Durham's resume"></div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
 </html>
