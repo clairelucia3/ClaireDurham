@@ -1,687 +1,384 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="image" property="og:image" content="portfoliocover.png">
-        <meta name="title" property="og:title" content="Let's Work Together!">
-        <title>Portfolio</title>
-        <link rel="stylesheet" href="styles.css" />
-       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
-        
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claire Durham | Designer Portfolio</title>
+<meta name="description" content="Claire Durham is a designer specializing in branding, packaging, social media, and web design. Browse case studies and get in touch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claire Durham | Designer Portfolio">
+<meta property="og:description" content="Branding, packaging, social media, and web design. Let’s work together!">
+<meta property="og:image" content="https://clairedurham.com/portfoliocover.png">
+<meta name="twitter:card" content="summary_large_image">
 
-        
-        <style>
+<!-- Bootstrap first, then your own CSS so yours can override it -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://use.typekit.net/syp4qnm.css">
+<link rel="stylesheet" href="styles.css" />
 
+<style>
+.navbar-brand img{width:200px;padding:.5rem}
+@media(min-width:768px){.navbar-brand img{width:300px}}
 
-             .Banner {
-                background-image: url(Images/Banner-Claire.png);
-                background-size:cover;
-                background-position:fixed;
-                height:15rem;
-            }
-            
-          
-            
-            span, h1, .herotext {
-                line-height: 1
-            }
-            
-            
-            .Work{
-                color:white;
-                width: 100%;
-                border-width: medium;
-                border-color:#334f9e;
-                border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .Work:hover{
-                background-color:#334f9e;
-                transform: scale(1.05);
-            }
+/* ---------- Hero ---------- */
+.hero{background:#10223f;color:#fff;text-align:center;padding:clamp(3rem,8vw,6rem) clamp(1rem,5vw,4rem)}
+.hero-h1{margin:0;font-family:"commuters-sans",sans-serif;line-height:1}
+.hero-hello{display:block;font-size:clamp(1.25rem,2.5vw,2rem);font-weight:400;margin-bottom:.5rem}
+.hero-text{display:block;font-size:clamp(2.5rem,9vw,6.5rem);line-height:1.05}
+.hero-name{color:#cfda60}
+.hero-role{color:#79abdc;margin:0;min-height:2.2em;overflow:hidden;font-family:"commuters-sans",sans-serif}
+@media(min-width:768px){.hero-role{min-height:1.15em}}
+.hero-role span{display:inline-block;transition:transform .4s ease,opacity .4s ease}
+.hero-intro{max-width:52ch;margin:clamp(1.5rem,4vw,2.5rem) auto 0;font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.6}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 1rem;margin-top:2rem}
+.btn-lime,.btn-outline-light-custom{border-radius:999px;border-width:2px;padding:.7rem 1.9rem;font-family:"commuters-sans",sans-serif;font-size:1.1rem;transition:background-color .3s,color .3s,transform .3s}
+.btn-lime{background:#cfda60;border-color:#cfda60;color:#10223f}
+.btn-lime:hover{background:#fff;border-color:#fff;color:#10223f;transform:scale(1.05)}
+.btn-outline-light-custom{background:transparent;border-color:#fff;color:#fff}
+.btn-outline-light-custom:hover{background:#fff;color:#10223f;transform:scale(1.05)}
 
-            .Title {font-family:"commuters-sans", sans-serif;}
-          
-            .image-container1 {
-    overflow: hidden;
-    background-image: url(Images/backgroundimage1.svg);
-    background-size: cover;
-    background-position: left top;
-    /* max-height removed */
+/* ---------- Section basics ---------- */
+.eyebrow{font-family:"commuters-sans",sans-serif;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:#334f9e;margin:0 0 .5rem}
+.section-heading{font-family:"commuters-sans",sans-serif;font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;margin:0}
+.work-head{text-align:center;padding:clamp(2.5rem,6vw,4.5rem) 1rem clamp(1.5rem,3vw,2.5rem)}
+
+/* ---------- Project roll ---------- */
+.roll{width:100%;overflow-x:auto;scrollbar-width:thin}
+.roll.is-rolling{overflow:hidden}
+.roll-track{display:flex;width:max-content}
+.roll.is-rolling .roll-track{animation:roll-scroll 70s linear infinite}
+.roll.is-rolling:hover .roll-track,.roll.is-rolling:focus-within .roll-track{animation-play-state:paused}
+@keyframes roll-scroll{to{transform:translateX(-50%)}}   /* two identical sets, so it loops seamlessly */
+.roll-card{position:relative;display:block;flex:0 0 auto;width:clamp(260px,30vw,400px);aspect-ratio:4/3;margin-right:1.5rem;border-radius:20px;overflow:hidden;text-decoration:none;background:#10223f}
+.roll-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.roll-card:hover img,.roll-card:focus-visible img{transform:scale(1.05)}
+.roll-card:focus-visible{outline:3px solid #cfda60;outline-offset:3px}
+.roll-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem;background:linear-gradient(to top,rgba(16,34,63,.97) 0%,rgba(16,34,63,.88) 55%,rgba(16,34,63,.35) 100%);opacity:0;transition:opacity .4s ease}
+.roll-card:hover .roll-overlay,.roll-card:focus-visible .roll-overlay{opacity:1}
+.roll-overlay>*{transform:translateY(8px);transition:transform .4s ease}
+.roll-card:hover .roll-overlay>*,.roll-card:focus-visible .roll-overlay>*{transform:translateY(0)}
+.roll-title{margin:0;font-family:"commuters-sans",sans-serif;font-size:1.6rem;line-height:1.1;color:#cfda60}
+.roll-desc{margin:.4rem 0 .9rem;font-size:1rem;line-height:1.35;color:#fff}
+.roll-cta{align-self:flex-start;margin:0;padding:.35rem .95rem;border-radius:999px;background:#cfda60;color:#10223f;font-family:"commuters-sans",sans-serif;font-size:.95rem}
+@media(hover:none){
+.roll-overlay{opacity:1;background:linear-gradient(to top,rgba(16,34,63,.95) 0%,rgba(16,34,63,0) 75%)}
+.roll-overlay>*{transform:none}
+.roll-cta{display:none}
+.roll-desc{font-size:.9rem;margin-bottom:0}
 }
-            
-              .Contact{
-                color:white;
-                width: 100%;
-                border-width: medium;
-                border-color:#cfda60;
-                border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
-                font-size: 1rem;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .Contact:hover{
-                color:#10223f;
-                background-color:#cfda60;
-                transform: scale(1.05);
-            }
-    
+@media(prefers-reduced-motion:reduce){
+.roll.is-rolling{overflow-x:auto}
+.roll.is-rolling .roll-track{animation:none}
+.roll-clone{display:none}
+}
 
-            .AboutBtn{
-                color:white;
-                width: 100%;
-                border-radius: 20px;
-                background-color:#10223f;
-                font-family:"commuters-sans", sans-serif;
-                font-size: 2rem;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .AboutBtn:hover{
-                color:white;
-                background-color:#334f9e;
-                transform: scale(1.05);
-            }
+.all-work{display:flex;justify-content:center;padding:clamp(2rem,5vw,3.5rem) 1rem clamp(2.5rem,6vw,4.5rem)}
+.all-work-box{background:#cfda60;border-radius:20px;padding:1.25rem 2rem;width:min(100%,420px);text-align:center}
+.CardBtn{color:#fff;width:70%;border-radius:20px;background:#334f9e;font-family:"commuters-sans",sans-serif;font-size:1.4rem;transition-property:inherit;transition-duration:.5s}
+.CardBtn:hover{color:#fff;background:#10223f;transform:scale(1.05)}
 
-            .CardBtn{
-                color:white;
-                width: 50%;
-                border-radius: 20px;
-                background-color:#334f9e;
-                font-family:"commuters-sans", sans-serif;
-                font-size: 1.5rem;
-                transition-property: inherit;
-                transition-duration: 0.5s;
-            }
-            
-            .CardBtn:hover{
-                color:white;
-                background-color:#10223f;
-                transform: scale(1.05);
-            }
+/* ---------- About teaser ---------- */
+.image-container1{overflow:hidden;background:url(Images/backgroundimage1.svg) left top/cover;padding:clamp(4rem,10vw,7rem) clamp(1rem,5vw,4rem) clamp(3rem,7vw,5rem)}
+.Title{font-family:"commuters-sans",sans-serif}
+.teaser-title{color:#10223f;text-align:center;margin:0 0 clamp(1.5rem,4vw,3rem)}
+.teaser{display:grid;grid-template-columns:minmax(180px,280px) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;max-width:920px;margin-inline:auto}
+.teaser-photo{display:block;width:100%;height:auto;border-radius:12px}
+.teaser p{font-size:1.05rem;line-height:1.7;text-align:left;max-width:60ch}
+.AboutBtn{color:#fff;width:100%;max-width:420px;border-radius:20px;background:#10223f;font-family:"commuters-sans",sans-serif;font-size:1.6rem;transition-property:inherit;transition-duration:.5s}
+.AboutBtn:hover{color:#fff;background:#334f9e;transform:scale(1.05)}
+@media(max-width:767px){.teaser{grid-template-columns:1fr;justify-items:center}.teaser-photo{max-width:260px}}
 
-            
-            
-            .img-card img{
-                overflow: hidden;
-                width: 100%;
-                transition: transform 0.4s ease;
-            }
-            
-           
+.pattern-band{height:15rem;background:url(Images/Banner-Claire.png) center/cover}
 
-            /* ---------- Project roll ---------- */
+/* ---------- Footer ---------- */
+.Contact{color:#fff;width:100%;border-width:medium;border-color:#cfda60;border-radius:20px;background:#10223f;font-family:"commuters-sans",sans-serif;font-size:1rem;transition-property:inherit;transition-duration:.5s}
+.Contact:hover{color:#10223f;background:#cfda60;transform:scale(1.05)}
 
-            /* Without JavaScript (or with reduced motion) the roll is a normal swipeable row */
-            .roll {
-                width: 100%;
-                overflow-x: auto;
-                scrollbar-width: thin;
-            }
+/* ---------- Intro animation (currently switched off in the HTML) ---------- */
+#intro{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:99999;display:grid;place-items:center;background:#10223f;cursor:pointer;transition:opacity .8s ease}
+#intro.is-leaving{opacity:0;pointer-events:none}
+#intro video{width:100%;height:100%;display:block;object-fit:contain}
+#intro .skip{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:24px;padding:8px 14px;border:1px solid #10223f;border-radius:999px;background:#334f9e;color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
+#intro .skip:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.intro-active{overflow:hidden}
+</style>
+</head>
+<body>
 
-            /* With JavaScript the roll scrolls by itself */
-            .roll.is-rolling {
-                overflow: hidden;
-            }
-
-            .roll-track {
-                display: flex;
-                width: max-content;
-            }
-
-            .roll.is-rolling .roll-track {
-                animation: roll-scroll 70s linear infinite;
-            }
-
-            /* Pause while someone is looking at or tabbing through a card */
-            .roll.is-rolling:hover .roll-track,
-            .roll.is-rolling:focus-within .roll-track {
-                animation-play-state: paused;
-            }
-
-            /* The track holds two identical sets, so sliding by half loops seamlessly */
-            @keyframes roll-scroll {
-                to { transform: translateX(-50%); }
-            }
-
-            .roll-card {
-                position: relative;
-                display: block;
-                flex: 0 0 auto;
-                width: clamp(260px, 30vw, 400px);
-                aspect-ratio: 4 / 3;
-                margin-right: 1.5rem;   /* margin, not gap, so the loop has no jump */
-                border-radius: 20px;
-                overflow: hidden;
-                text-decoration: none;
-                background-color: #10223f;
-            }
-
-            .roll-card img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-                transition: transform 0.5s ease;
-            }
-
-            .roll-card:hover img,
-            .roll-card:focus-visible img {
-                transform: scale(1.05);
-            }
-
-            .roll-card:focus-visible {
-                outline: 3px solid #cfda60;
-                outline-offset: 3px;
-            }
-
-            /* The description that appears on hover or keyboard focus */
-            .roll-overlay {
-                position: absolute;
-                inset: 0;
-                display: flex;
-                flex-direction: column;
-                justify-content: flex-end;
-                padding: 1.25rem;
-                background: linear-gradient(to top, rgba(16, 34, 63, 0.97) 0%, rgba(16, 34, 63, 0.88) 55%, rgba(16, 34, 63, 0.35) 100%);
-                opacity: 0;
-                transition: opacity 0.4s ease;
-            }
-
-            .roll-card:hover .roll-overlay,
-            .roll-card:focus-visible .roll-overlay {
-                opacity: 1;
-            }
-
-            .roll-overlay > * {
-                transform: translateY(8px);
-                transition: transform 0.4s ease;
-            }
-
-            .roll-card:hover .roll-overlay > *,
-            .roll-card:focus-visible .roll-overlay > * {
-                transform: translateY(0);
-            }
-
-            .roll-title {
-                margin: 0;
-                font-family: "commuters-sans", sans-serif;
-                font-size: 1.6rem;
-                line-height: 1.1;
-                color: #cfda60;
-            }
-
-            .roll-desc {
-                margin: 0.4rem 0 0.9rem;
-                font-size: 1rem;
-                line-height: 1.35;
-                color: #ffffff;
-            }
-
-            .roll-cta {
-                align-self: flex-start;
-                margin: 0;
-                padding: 0.35rem 0.95rem;
-                border-radius: 999px;
-                background-color: #cfda60;
-                color: #10223f;
-                font-family: "commuters-sans", sans-serif;
-                font-size: 0.95rem;
-            }
-
-            /* Touch screens have no hover, so show the title and description all the time */
-            @media (hover: none) {
-                .roll-overlay {
-                    opacity: 1;
-                    background: linear-gradient(to top, rgba(16, 34, 63, 0.95) 0%, rgba(16, 34, 63, 0) 75%);
-                }
-                .roll-overlay > * { transform: none; }
-                .roll-cta { display: none; }
-                .roll-desc { font-size: 0.9rem; margin-bottom: 0; }
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                .roll.is-rolling { overflow-x: auto; }
-                .roll.is-rolling .roll-track { animation: none; }
-                .roll-clone { display: none; }
-            }
-            
-           
-            .GreenBtn {
-                background-color:#cfda60;
-                border-radius: 20px;
-                min-height: 100px;
-                
-            }
-
-
-
-          
-  #intro {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;              /* covers the full screen on phones too */
-    z-index: 99999;              /* sits above your existing content */
-    display: grid;
-    place-items: center;
-    background: #10223f;            /* match your video's background color */
-    cursor: pointer;
-    transition: opacity 0.8s ease;
-  }
-  #intro.is-leaving {
-    opacity: 0;
-    pointer-events: none;
-  }
-  #intro video {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;           /* fills the screen, crops edges if needed. Use "contain" to show the whole video with bars */
-  }
-  #intro .skip {
-    position: absolute;
-    bottom: max(24px, env(safe-area-inset-bottom));
-    right: 24px;
-    padding: 8px 14px;
-    border: 1px solid #10223f;
-    border-radius: 999px;
-    background: #334f9e;
-    color: #fff;
-    font: inherit;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-  #intro .skip:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-  }
-            
-  body.intro-active {
-    overflow: hidden;            /* stops scrolling behind the splash */
-  }
-
-       
-           
-        </style>
-    </head>
-    <body>
-
- <!--This is the animation
- <div id="intro" role="button" tabindex="0" aria-label="Skip intro and enter site">
-  <video muted playsinline preload="auto" poster="Images/LogoV2White.png">
-    <source src="Images/LogoAnimation.webm" type="video/webm">
-  </video>
-  <button class="skip" type="button">Skip</button>
+<!-- Intro animation (switched off). To turn it back on, remove this comment
+     and the matching comment around the script at the bottom of the page.
+<div id="intro" role="button" tabindex="0" aria-label="Skip intro and enter site">
+<video muted playsinline preload="auto" poster="Images/LogoV2White.png">
+<source src="Images/LogoAnimation.webm" type="video/webm">
+</video>
+<button class="skip" type="button">Skip</button>
 </div>
-        -->
-        
+-->
 
-        
-         <nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">
-                    <img class="img-fluid object-fit-cover p-3" src="Images/LogoV2White.png" alt="logo" width="300px">
-                </a>
-                <button
-                    class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasNavbar"
-                    aria-controls="offcanvasNavbar"
-                    aria-expanded="false"
-                    aria-label="Toggle Navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div
-                    class="offcanvas offcanvas-end"
-                    tabindex="-1"
-                    id="offcanvasNavbar"
-                    aria-labelledby="offcanvasNavbarLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="Gallery.html"><h3>Case Studies</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a>
-                            </li>
-                            <li class="nav-item m-3 align-content-center">
-                                <a class="nav-link" href="AboutMe.html"><h3>About</h3></a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        
-        
-        <!-- HERO -->
+<nav class="navbar sticky-top navbar-expand-md" data-bs-theme="dark">
 <div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+</div>
+<div class="offcanvas-body">
+<ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="Gallery.html"><h3>Case Studies</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AllWork.html" aria-label="More work" title="More work"><h3>[+]</h3></a></li>
+<li class="nav-item m-3 align-content-center"><a class="nav-link" href="AboutMe.html"><h3>About</h3></a></li>
+</ul>
+</div>
+</div>
+</div>
+</nav>
 
-    <div class="row p-5 text-white justify-content-center text-center" style="background-color:#10223f">
+<main>
 
-        <h1>Hello, I'm
-            <br></h1>
-       <span class="hero-text" style="color:#cfda60"> Claire Durham, </span>
+<!-- HERO -->
+<section class="hero">
+<h1 class="hero-h1">
+<span class="hero-hello">Hello, I’m</span>
+<span class="hero-text hero-name">Claire Durham,</span>
+</h1>
+<p class="hero-text hero-role" aria-hidden="true"><span id="word-text">a Graphic Designer.</span></p>
+<p class="visually-hidden">a graphic designer, brand designer, illustrator, and web designer.</p>
+<p class="hero-intro">Nice to meet you! I’m a versatile designer working across web, social media, print, and more. Below, I’ve curated some case studies that I feel are the best showcase of my skillset. Thank you for taking a look!</p>
+<div class="hero-cta">
+<a href="Gallery.html" class="btn btn-lime">Check out my work</a>
+<a href="mailto:clairedurham.design@gmail.com" class="btn btn-outline-light-custom">Get in touch</a>
+</div>
+</section>
 
-        <div style="display: flex; justify-content: center; align-items: baseline; gap: 10px;">
-            <span style="display: inline-block; min-width: min(600px, 100%); color:#79abdc; position: relative; overflow: hidden" class="hero-text">
-                <span id="word-text" style="display: inline-block; transition: transform 0.4s ease, opacity 0.4s ease;">a Graphic Designer.</span>
-            </span>
-        </div>
-        <script>
-            const words = ["a Graphic Designer.", "a Brand Designer.", "an Illustrator.", "a Web designer."];
-            let i = 0;
-            const el = document.getElementById('word-text');
-            setInterval(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(-12px)';
-                setTimeout(() => {
-                    i = (i + 1) % words.length;
-                    el.textContent = words[i];
-                    el.style.transform = 'translateY(12px)';
-                    requestAnimationFrame(() => {
-                        el.style.opacity = '1';
-                        el.style.transform = 'translateY(0)';
-                    });
-                }, 400);
-            }, 3000);
-        </script>
 
-        <div class="row py-5 justify-content-center">
-            <div class="col-sm-12 col-md-8 col-lg-6 text-white">
-                Nice to meet you! I’m Claire Durham, a versatile designer working across web, social media, print, and more. Below, I’ve curated some case studies that I feel are the best showcase of my skillset. Thank you for taking a look!
-            </div>
-        </div>
+<!-- SELECTED WORK: scrolls by itself, pauses on hover, each card links to its case study -->
+<section aria-labelledby="work-heading">
+<div class="work-head">
+<p class="eyebrow">Case Studies</p>
+<h2 class="section-heading" id="work-heading">Selected Work</h2>
+</div>
 
-        <div class="row py-2 justify-content-center">
-            <div class="col-sm-12 col-md-8 col-lg-6  text-center">
-                <a href="Gallery.html" class="btn Work">Check Out My Work.</a>
-            </div>
-        </div>
+<div class="roll" id="roll">
+<div class="roll-track" id="roll-track">
 
-    </div>
+<a class="roll-card" href="37Bakery.html">
+<img src="Images/37-Gallery.png" alt="37th Street Bakery rebrand and packaging">
+<div class="roll-overlay">
+<p class="roll-title">37th Street Bakery</p>
+<p class="roll-desc">A new branding system and packaging for a large-scale bakery.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+<a class="roll-card" href="Tekna.html">
+<img src="Images/Gallery-Tekna.png" alt="Re:Build Tekna assets">
+<div class="roll-overlay">
+<p class="roll-title">Re:Build Tekna</p>
+<p class="roll-desc">Social media templates, user guides, flyers, and logos.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+<a class="roll-card" href="Mothership.html">
+<img src="Images/Gallery-Mothership.png" alt="Mothership Materials logo options">
+<div class="roll-overlay">
+<p class="roll-title">Mothership Materials</p>
+<p class="roll-desc">A range of logo options for Mothership Materials.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+<!-- Needs work (hidden for now)
+<a class="roll-card" href="Melina.html">
+<img src="Images/Gallery-Melina.png" alt="Logo for a local photographer">
+<div class="roll-overlay">
+<p class="roll-title">Photography Logo</p>
+<p class="roll-desc">A logo for a local photographer that reflects her style and business direction.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+<a class="roll-card" href="Claire.html">
+<img src="Images/Gallery-Claire.png" alt="Claire Durham personal brand and website">
+<div class="roll-overlay">
+<p class="roll-title">My Brand and Website</p>
+<p class="roll-desc">My own logo and identity, plus this website coded from scratch.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+-->
+
+<a class="roll-card" href="UDCA.html">
+<img src="Images/UDCA-hat.png" alt="UDCA brand identity and website">
+<div class="roll-overlay">
+<p class="roll-title">UDCA</p>
+<p class="roll-desc">A branding system and website for a Philadelphia nonprofit supporting young Asian Americans.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+<a class="roll-card" href="Olney.html">
+<img src="Images/Index2.png" alt="Olney Outlaws brand identity and social posts">
+<div class="roll-overlay">
+<p class="roll-title">Olney Outlaws</p>
+<p class="roll-desc">Brand identity and social media for La Salle University’s student section.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+<a class="roll-card" href="Mama.html">
+<img src="Images/Mama-Image1.png" alt="Mama Mir’s Kitchen logo system and website">
+<div class="roll-overlay">
+<p class="roll-title">Mama Mir’s Kitchen</p>
+<p class="roll-desc">A logo system, social media templates, and a website for a small business.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+<a class="roll-card" href="LiveWire.html">
+<img src="Images/Gallery-LiveWire.png" alt="LiveWire social graphics and white paper templates">
+<div class="roll-overlay">
+<p class="roll-title">LiveWire</p>
+<p class="roll-desc">Social media graphics and white paper templates for a wire harness software company.</p>
+<p class="roll-cta">View case study</p>
+</div>
+</a>
+
+</div>
+</div>
+
+<div class="all-work">
+<div class="all-work-box"><a href="Gallery.html" class="btn CardBtn">All Work</a></div>
+</div>
+</section>
+
+
+<!-- ABOUT TEASER -->
+<section class="image-container1" aria-labelledby="about-heading">
+<h2 class="Title teaser-title" id="about-heading" style="font-size:clamp(2.25rem,6vw,5rem)">Below the Surface...</h2>
+<div class="teaser">
+<img class="teaser-photo" src="Images/HeadshotV2.png" alt="Portrait of Claire Durham">
+<div>
+<p>I’m a graphic designer who wants to tell a story. I love all things creative, with a special passion for branding, print, and the clever visual tricks that make you look twice. I enjoy stretching a brand beyond its usual boundaries while staying true to its identity, and I’m drawn to creative packaging that’s designed with the user experience in mind.</p>
+<p>I graduated from La Salle University, studying both Art History and Digital Arts/Multimedia with an Honors distinction. Blending these two fields of traditional and innovative art has given me a unique perspective on the relationship between the creative world and society, and on how graphic design continues that story today.</p>
+<a href="AboutMe.html" class="btn AboutBtn mt-3">About Me</a>
+</div>
+</div>
+</section>
+
+<div class="pattern-band" aria-hidden="true"></div>
+
+</main>
+
+
+<!-- FOOTER -->
+<div class="container-fluid" style="background-color:#10223f">
+<div class="row justify-content-center py-5">
+<div class="col-10 align-content-center text-center text-white"><h2 class="Title">Let&rsquo;s work Together!</h2></div>
+</div>
+<div class="row justify-content-center">
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="#Resume" role="button" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a></div>
+<div class="col-8 p-2"><a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a></div>
+</div>
+<div class="row p-3 justify-content-center">
+<div class="col text-center"><a class="navbar-brand text-light" href="index.html"><img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"></a></div>
+</div>
+</div>
+
+<div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="ResumeLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title visually-hidden" id="ResumeLabel">Resume</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body"><img src="Images/Resume.png" width="100%" alt="Claire Durham's resume"></div>
+</div>
+</div>
 </div>
 
 
-        
-            
-         <section class="py-5" aria-label="Featured case studies">
-            <div class="roll" id="roll">
-                <div class="roll-track" id="roll-track">
+<!-- Rotating job title (stays still if the visitor prefers reduced motion) -->
+<script>
+(function () {
+  var el = document.getElementById('word-text');
+  if (!el) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var words = ["a Graphic Designer.", "a Brand Designer.", "an Illustrator.", "a Web designer."];
+  var i = 0;
+  setInterval(function () {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-12px)';
+    setTimeout(function () {
+      i = (i + 1) % words.length;
+      el.textContent = words[i];
+      el.style.transform = 'translateY(12px)';
+      requestAnimationFrame(function () {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+    }, 400);
+  }, 3000);
+})();
+</script>
 
-                    <a class="roll-card" href="37Bakery.html">
-                        <img src="Images/37-Gallery.png" alt="37th Street Bakery rebrand and packaging">
-                        <div class="roll-overlay">
-                            <p class="roll-title">37th Street Bakery</p>
-                            <p class="roll-desc">A new branding system and packaging for a large-scale bakery.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
+<!-- Project roll: duplicates the cards so the loop is seamless, then starts the scroll -->
+<script>
+(function () {
+  var roll = document.getElementById('roll');
+  var track = document.getElementById('roll-track');
+  if (!roll || !track) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;   // stays a normal swipeable row
+  Array.prototype.slice.call(track.children).forEach(function (card) {
+    var clone = card.cloneNode(true);
+    clone.classList.add('roll-clone');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('tabindex', '-1');
+    track.appendChild(clone);
+  });
+  roll.classList.add('is-rolling');
+})();
+</script>
 
-                    <a class="roll-card" href="Tekna.html">
-                        <img src="Images/Gallery-Tekna.png" alt="Re:Build Tekna assets">
-                        <div class="roll-overlay">
-                            <p class="roll-title">Re:Build Tekna</p>
-                            <p class="roll-desc">Social media templates, user guides, flyers, and logos.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
+<!-- Intro animation script (switched off). Re-enable together with the #intro block at the top.
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+  var video = intro.querySelector('video');
+  var done = false;
+  var seen = false;
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || reduceMotion) { intro.remove(); return; }
+  document.body.classList.add('intro-active');
+  function enterSite() {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    intro.classList.add('is-leaving');
+    document.body.classList.remove('intro-active');
+    setTimeout(function () { intro.remove(); }, 800);
+  }
+  video.addEventListener('ended', enterSite);
+  video.addEventListener('error', enterSite);
+  var playAttempt = video.play();
+  if (playAttempt && playAttempt.catch) playAttempt.catch(enterSite);
+  setTimeout(enterSite, 8000);
+  intro.addEventListener('click', enterSite);
+  intro.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); enterSite(); }
+  });
+})();
+</script>
+-->
 
-                    <a class="roll-card" href="Mothership.html">
-                        <img src="Images/Gallery-Mothership.png" alt="Mothership Materials logo options">
-                        <div class="roll-overlay">
-                            <p class="roll-title">Mothership Materials</p>
-                            <p class="roll-desc">A range of logo options for Mothership Materials.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
-
-                    <!--Needs work
-                    <a class="roll-card" href="Melina.html">
-                        <img src="Images/Gallery-Melina.png" alt="Logo for a local photographer">
-                        <div class="roll-overlay">
-                            <p class="roll-title">Photography Logo</p>
-                            <p class="roll-desc">A logo for a local photographer that reflects her style and business direction.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
-
-                    <a class="roll-card" href="Claire.html">
-                        <img src="Images/Gallery-Claire.png" alt="Claire Durham personal brand and website">
-                        <div class="roll-overlay">
-                            <p class="roll-title">My Brand and Website</p>
-                            <p class="roll-desc">My own logo and identity, plus this website coded from scratch.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
-                    -->
-
-                    <a class="roll-card" href="UDCA.html">
-                        <img src="Images/UDCA-hat.png" alt="UDCA brand identity and website">
-                        <div class="roll-overlay">
-                            <p class="roll-title">UDCA</p>
-                            <p class="roll-desc">A branding system and website for a Philadelphia nonprofit supporting young Asian Americans.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
-
-                    <a class="roll-card" href="Olney.html">
-                        <img src="Images/Index2.png" alt="Olney Outlaws brand identity and social posts">
-                        <div class="roll-overlay">
-                            <p class="roll-title">Olney Outlaws</p>
-                            <p class="roll-desc">Brand identity and social media for La Salle University's student section.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
-
-                    <a class="roll-card" href="Mama.html">
-                        <img src="Images/Mama-Image1.png" alt="Mama Mir's Kitchen logo system and website">
-                        <div class="roll-overlay">
-                            <p class="roll-title">Mama Mir's Kitchen</p>
-                            <p class="roll-desc">A logo system, social media templates, and a website for a small business.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
-
-                    <a class="roll-card" href="LiveWire.html">
-                        <img src="Images/Gallery-LiveWire.png" alt="LiveWire social graphics and white paper templates">
-                        <div class="roll-overlay">
-                            <p class="roll-title">LiveWire</p>
-                            <p class="roll-desc">Social media graphics and white paper templates for a wire harness software company.</p>
-                            <p class="roll-cta">View case study</p>
-                        </div>
-                    </a>
-
-                </div>
-            </div>
-
-            <div class="container-fluid pt-5">
-                <div class="row justify-content-center px-4">
-                    <div class="col-12 col-md-8 col-lg-4 text-center align-content-center GreenBtn p-3">
-                        <h2 class="m-0"><a href="Gallery.html" class="btn CardBtn">All Work</a></h2>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-
-        
-         <div class="image-container1">
-          
-            <div class="row justify-content-center pt-5">
-                <div class="col-sm-10 col-md-10 col-lg-12 pt-5 text-center Title" style="color:#10223f">Below the Surface...
-                </div><br/>
-            </div>
-                <div class="row justify-content-center p-5">
-                    <div class="HeadShot col-6 col-sm-5 col-md-3 col-xl-2 col-xxl-3">
-                        <img src="Images/HeadshotV2.png" class="Headshot" alt="Portrait" width="100%">
-                    </div>
-                <div class="col-sm-10 col-md-5 col-lg-5"><p class="text-content">I’m a graphic designer who wants to tell a story. 
-                    I love all things creative, with a special passion for branding, print, and the clever visual tricks that make you look twice. I enjoy stretching a brand beyond its usual boundaries while staying true to its identity and creative packaging that's designed with the user experience in mind.
-                <p>I graduated from La Salle University, studying both Art History and Digital Arts/Multimedia with an Honors distinction. Blending these two fields of traditional and innovative art has given me a unique perspective on the relationship between the creative world and society and how graphic design continues that story today. </p>
-                <div class="col-12 pt-3">
-                    <a href="AboutMe.html" class="btn AboutBtn">About Me</a>
-                </div>
-                
-                </div>
-            
-            </div>
-                
-             </div>
-        </div>
-
-
-        <div class="row">
-                <div class="col-12 Banner"></div>
-        </div>
-        
-      
-         <!--This is the FOOTER-->
-        <div container="fluid" style="background-color:#10223f">
-             <div class="row justify-content-center py-5">
-                <div class="col-10 align-content-center text-center text-white">
-                     <h2 class="Title"> Let’s work Together!</h2>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                    <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.linkedin.com/in/claire-durham2003/"><h4>LinkedIn</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" data-bs-toggle="modal" data-bs-target="#Resume"><h4>Resume</h4></a>
-                        </div>
-                         <div class="col-8 p-2">
-                            <a class="btn Contact" href="mailto:clairedurham.design@gmail.com"><h4>Email</h4></a>
-                        </div>
-                        <div class="col-8 p-2">
-                            <a class="btn Contact" href="https://www.instagram.com/creating_claire_/"><h4>Instagram</h4></a>
-                      </div>
-                </div>
-
-                <div class="row p-3 justify-content-center">
-                    <div class="col text-center">
-                        <a class="navbar-brand text-light" href="index.html">
-                        <img class="img-fluid object-fit-cover" src="Images/LogoV2White.png" alt="logo" width="200px"/></a>
-                    </div>
-                </div>
-                 
-        </div>
-        
-        <!-- Image3 Modal-->
-        <div class="modal fade" id="Resume" tabindex="-1" aria-labelledby="Resume" aria-hidden="true">
-  <div class="modal-dialog  modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-<img src="Images/Resume.png" width="100%">
-      </div>
-    </div>
-  </div>
-</div>
-
-  <script>
-            (function () {
-                var roll = document.getElementById('roll');
-                var track = document.getElementById('roll-track');
-                if (!roll || !track) return;
-
-                var reduceMotion = window.matchMedia &&
-                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (reduceMotion) return;   // stays a normal swipeable row
-
-                Array.prototype.slice.call(track.children).forEach(function (card) {
-                    var clone = card.cloneNode(true);
-                    clone.classList.add('roll-clone');
-                    clone.setAttribute('aria-hidden', 'true');
-                    clone.setAttribute('tabindex', '-1');
-                    track.appendChild(clone);
-                });
-
-                roll.classList.add('is-rolling');
-            })();
-        </script>
-
-        
-
-<!--Animation
-         <script>
-  (function () {
-    var intro = document.getElementById('intro');
-    if (!intro) return;
- 
-    var video = intro.querySelector('video');
-    var done = false;
- 
-    // Only show the intro once per visit (not every time they click Home)
-    var seen = false;
-    try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
- 
-    // Skip entirely for repeat views or people who prefer reduced motion
-    var reduceMotion = window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- 
-    if (seen || reduceMotion) {
-      intro.remove();
-      return;
-    }
- 
-    document.body.classList.add('intro-active');
- 
-    function enterSite() {
-      if (done) return;
-      done = true;
-      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-      intro.classList.add('is-leaving');
-      document.body.classList.remove('intro-active');
-      setTimeout(function () { intro.remove(); }, 800);
-    }
- 
-    // Auto-enter when the animation ends
-    video.addEventListener('ended', enterSite);
- 
-    // If the video can't load or autoplay is blocked, don't trap the visitor
-    video.addEventListener('error', enterSite);
-    var playAttempt = video.play();
-    if (playAttempt && playAttempt.catch) playAttempt.catch(enterSite);
- 
-    // Safety net: never stay longer than 8 seconds
-    setTimeout(enterSite, 8000);
- 
-    // Click or keypress anywhere enters immediately
-    intro.addEventListener('click', enterSite);
-    intro.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
-        e.preventDefault();
-        enterSite();
-      }
-    });
-  })();
-        -->
-
-        
-</script>  
-        
-     </body>
-</html>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
